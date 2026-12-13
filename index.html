@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصنع المذاكرة: Manufacturing</title>
+<meta name="claude:search" content="Interactive study course for an introductory Manufacturing Engineering class, explained in Egyptian Arabic with English technical terms. Covers materials, casting, welding, metal forming, turning, milling, drilling and shaper/planer machines with animated diagrams, calculators, flashcards and instant-feedback quizzes. Like an interactive textbook or e-learning workshop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#151515,#eceae6);--mute:light-dark(#5b5f62,#a5a9ac);
+--hot:#e8461e;--hot2:light-dark(#c4370f,#ff6a3d);--steel:light-dark(#2b3a42,#2b3a42);--line:light-dark(#dcdcd6,#33383c);
+--card:light-dark(#f3f3ef,#1b1e21);--yel:#ffd400;--ok:light-dark(#0b7a43,#3fcf85);--bad:light-dark(#b3261e,#ff7a70);
+--okbg:light-dark(#e3f5ea,#133222);--badbg:light-dark(#fbe4e2,#3a1714);--metal:light-dark(#9aa4aa,#7d878d);--sand:light-dark(#d9b77a,#9b8255)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}
+p{margin:.3em 0 .8em}
+.en,bdi.en{font-family:"IBM Plex Sans",sans-serif;direction:ltr;unicode-bidi:isolate}
+b.t,.t{font-family:"IBM Plex Sans",sans-serif;font-weight:600;color:var(--hot2);direction:ltr;unicode-bidi:isolate;white-space:normal}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+svg text{font-family:"IBM Plex Sans",sans-serif}
+/* top */
+header.top{position:sticky;top:0;z-index:20;background:var(--steel);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
+header.top a.home{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.scroll a{flex:none;color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.scroll a[aria-current=page]{background:var(--hot);}
+nav.scroll a:hover{background:#ffffff22}
+.score{flex:none;background:var(--yel);color:#151515;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+/* hero */
+.hero{background:var(--hot);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero p{font-size:19px;max-width:34em}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.btn.y{background:var(--yel);color:#151515}.btn.o{background:var(--hot);color:#fff}
+.btn.g{background:transparent;color:inherit;border:2px solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* lecture grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+a.lec{display:block;background:var(--card);border-radius:16px;padding:18px;color:inherit;text-decoration:none;border:2px solid transparent}
+a.lec:hover{border-color:var(--hot)}
+a.lec .n{font:700 15px "IBM Plex Sans";color:var(--hot2)}
+a.lec h3{margin:.2em 0}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+/* lecture page */
+.lhead{background:var(--steel);color:#fff}
+.lhead .sub{font:600 18px "IBM Plex Sans";opacity:.85;direction:ltr;text-align:end}
+.lhead .idea{background:#ffffff14;border-radius:14px;padding:14px 18px;font-size:19px;margin-top:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{color:#fff;background:#ffffff22;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:15px}
+section.sec{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.exam{background:var(--yel);color:#151515;border-radius:16px;padding:16px 18px}
+.exam h4{margin:0 0 6px;font-size:16px}
+.exam ul{margin:0;padding:0;list-style:none;direction:ltr;text-align:left;font-family:"IBM Plex Sans",sans-serif;font-size:16px;line-height:1.55}
+.exam li{padding:6px 0;border-top:1px solid #15151522}.exam li:first-child{border:0}
+.exam li b{color:#9b1c00}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.kv>div{background:var(--card);border-radius:14px;padding:14px}
+.kv h4{margin:0 0 4px;font-size:17px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--card)}
+.tip{border-inline-start:4px solid var(--hot);padding:6px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:12px 0}
+.lab{background:var(--card);border-radius:20px;padding:clamp(14px,2.4vw,26px);margin:18px 0}
+.lab>h3{display:flex;gap:10px;align-items:center}
+.lab>h3::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--hot);flex:none}
+.lab svg,.hero svg,.lab input[type=range],.lab .bar,.big{direction:ltr;unicode-bidi:isolate}
+.lab .bar i{display:block}
+.lab svg{width:100%;height:auto;display:block;max-height:440px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{color:var(--ink);min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.chip.ok{background:var(--okbg);border-color:var(--ok)}.chip.bad{background:var(--badbg);border-color:var(--bad)}
+.info{background:var(--bg);border-radius:14px;padding:12px 16px;margin-top:10px;min-height:64px;border:2px dashed var(--line)}
+input[type=range]{width:100%;accent-color:var(--hot);height:32px}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.calc label{display:flex;flex-direction:column;font-size:14px;color:var(--mute)}
+.calc input,.calc select{font:16px "IBM Plex Sans";padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;direction:ltr}
+.out{direction:ltr;text-align:left;font-family:"IBM Plex Sans",sans-serif;background:var(--bg);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:16px;line-height:1.8}
+.out b{color:var(--hot2)}
+.big{font:700 clamp(26px,4vw,40px)/1.1 "IBM Plex Sans";color:var(--hot2)}
+/* quiz */
+.quiz{background:var(--steel);color:#fff;border-radius:20px;padding:clamp(14px,2.4vw,26px)}
+.quiz .q{background:#ffffff10;border-radius:14px;padding:14px;margin:12px 0}
+.quiz .q p.qt{font-weight:600;margin:0 0 8px}
+.quiz .q p.qt .en{display:block;direction:ltr;text-align:left}
+.opts{display:grid;gap:8px}
+.opt{direction:ltr;text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #ffffff40;background:transparent;color:#fff;font-family:"IBM Plex Sans",sans-serif;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--yel)}
+.opt.ok{background:#0b7a43;border-color:#3fcf85}.opt.bad{background:#8e1f17;border-color:#ff7a70}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;background:#00000030;font-size:16px}
+.qscore{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qscore .big{color:var(--yel)}
+/* flashcards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.fc{min-height:150px;border-radius:16px;border:0;background:var(--card);padding:16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fc .e{font:700 20px "IBM Plex Sans";color:var(--hot2);direction:ltr}
+.fc.on{background:var(--steel);color:#fff}
+.fc small{color:var(--mute);font-size:13px}.fc.on small{color:#ffffffaa}
+footer{background:var(--steel);color:#ffffffcc;font-size:15px}
+.hide{display:none!important}
+.anim{transition:transform .5s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.spin{animation:spin 1.2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flick{animation:flick .15s infinite alternate}
+@keyframes flick{to{opacity:.45}}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="#home">مصنع المذاكرة</a><nav class="scroll" id="nav"></nav><span class="score" id="tot" title="مجموع نقاطك">0 ⭐</span></div></header>
+<main id="app"></main>
+<footer class="band"><div class="wrap">الشرح مبني على محاضرات مادة Manufacturing Engineering ENG 001 (د. حمدي ندا). نتائج الكويزات بتتحفظ على جهازك بس.</div></footer>
+<script>window.NOVID=true;</script><script>
+const T=s=>`<b class="t">${s}</b>`;
+const L=[];
+/* ============ 1. INTRO ============ */
+L.push({id:"intro",n:"Lec 1-2",ar:"مقدمة: يعني إيه Manufacturing؟",en:"Introduction & Overview of Manufacturing",
+idea:`الـ ${T("Manufacturing")} ببساطة = إنك تاخد خامة رخيصة وتحوّلها لحاجة <b>قيمتها أعلى</b>. والمهندس شغلته يختار <b>الخامة</b> الصح و<b>العملية</b> الصح.`,
+secs:[
+{id:"what",h:"يعني إيه تصنيع؟",en:"What is Manufacturing?",body:`
+<p>الكلمة جاية من كلمتين لاتيني: ${T("manus")} يعني <b>إيد</b> و ${T("factus")} يعني <b>اعمل</b>، يعني زمان كانت معناها <b>"مصنوع بالإيد"</b>. النهارده بقت معناها مصنوع بالتكنولوجيا، يعني مكن ${T("mechanized")} وأوتوماتيك ${T("automated")}.</p>
+<p>${T("Technology")} = تطبيق العلم علشان نوفّر للمجتمع الحاجات اللي محتاجها. وكل المنتجات اللي حواليك (موبايل، عربية، كوباية) حاجة واحدة مشتركة بينهم: <b>كلهم اتصنّعوا</b>.</p>
+<div class="tip">التصنيع بيزوّد قيمة الخامة بـ 3 طرق: يغيّر <b>شكلها</b> ${T("shape")}، أو <b>خواصها</b> ${T("properties")}، أو <b>يجمعها</b> مع خامات تانية ${T("combining")}. وكمان هو طريقة الدول إنها تعمل ثروة ${T("material wealth")}.</div>`,
+exam:["<b>Manufacturing</b> is the transformation of materials into items of greater value by means of one or more processing and/or assembly operations.","Manufacturing adds value to the material by changing its <b>shape or properties</b>, or by <b>combining</b> it with other materials.","<b>Technology</b> is the application of science to provide society with those things that are needed or desired."]},
+{id:"proc",h:"أنواع عمليات التصنيع",en:"Manufacturing Processes",body:`
+<p>كل عمليات التصنيع بتتقسم لنوعين كبار:</p>
+<div class="kv"><div><h4>${T("Processing operations")}</h4>بتنقل الخامة من مرحلة لمرحلة أكمل: بتغيّر الشكل أو الخواص أو المظهر.</div><div><h4>${T("Assembly operations")}</h4>بتجمع قطعتين أو أكتر علشان تعمل حاجة جديدة (زي اللحام والمسامير).</div></div>
+<p>والـ ${T("Processing")} نفسها 3 أنواع: ${T("Shaping")} بتغيّر الشكل، ${T("Property-enhancing")} بتحسّن الخواص <b>من غير ما تغيّر الشكل</b> (زي المعالجة الحرارية)، و ${T("Surface processing")} بتنضّف أو تدهن أو تغطي السطح.</p>
+<p>والـ ${T("Shaping")} ليها 4 فئات، والفرق بينهم في <b>حالة الخامة اللي بتبدأ بيها</b>. جرّب الشجرة التفاعلية تحت.</p>`,
+exam:["Two basic types: <b>Processing operations</b> and <b>Assembly operations</b>.","Shaping processes – four categories: <b>Solidification</b> (liquid), <b>Particulate</b> (powders), <b>Deformation</b> (ductile solid), <b>Material removal</b> (ductile or brittle solid).","<b>Deformation</b>: shaped by forces that exceed the <b>yield strength</b> of the material (forging, extrusion).","<b>Particulate</b>: powders are pressed then <b>sintered</b> (heated to bond particles)."]},
+{id:"mat",h:"الخامات الهندسية",en:"Engineering Materials",body:`
+<p>ليه لازم نفهم الخامات؟ لأن الغلط فيها بيعمل كوارث: سفينة ${T("Titanic")} غرقت سنة 1912 لأن الصلب بتاعها كان فيه كبريت وفسفور زيادة فبقى <b>قصيف</b> ${T("brittle fracture")} في البرد. ومكوك ${T("Challenger")} انفجر لأن ${T("O-ring")} فقد مرونته في البرد. وقطر ${T("Eschede")} اتقلب بسبب ${T("metal fatigue")} في العجل.</p>
+<div class="kv">
+<div><h4>${T("Metals")}</h4>حديد وصلب، ${T("Al, Cu, Ti, Ni")}. قوية، ${T("ductile")}، موصلة للكهربا والحرارة.</div>
+<div><h4>${T("Ceramics")}</h4>معدن + لا فلز: أكاسيد ونيتريدات وكربيدات (${T("Al₂O₃, SiO₂, SiC")}، أسمنت، زجاج). <b>صلدة جدًا بس قصيفة</b>، بتستحمل الحرارة، عازلة.</div>
+<div><h4>${T("Polymers")}</h4>بلاستيك ومطاط: سلاسل طويلة من كربون وهيدروجين. ضعيفة وطرية، عازلة، مش بتصدأ، بس <b>مش بتستحمل الحرارة</b>.</div>
+<div><h4>${T("Composites")}</h4>خليط من خامتين: ${T("fibreglass (GFRP)")}، ${T("carbon fibre")}، الخشب والعظم. ميزتها إن خواصها ممكن <b>تتفصّل</b> ${T("tailor-able")}.</div></div>
+<h3>المعادن: ${T("Ferrous")} و ${T("Non-ferrous")}</h3>
+<p>المعادن الحديدية ${T("Ferrous")} نوعين: <b>صلب</b> ${T("Steel")} و <b>زهر</b> ${T("Cast iron")}. الفرق كله في نسبة <b>الكربون</b>. حرّك المؤشر في المعمل تحت وشوف بنفسك.</p>
+<p>الزهر ${T("Cast iron")} فيه كربون 2–4%، ودرجة انصهاره أقل من الصلب بحوالي 300°C، علشان كده مناسب جدًا للسباكة. أنواعه: ${T("Grey")}، ${T("White")}، ${T("Ductile (Nodular)")}، ${T("Malleable")}. والـ ${T("Stainless steel")} أهم عنصر فيه هو ${T("Chromium (Cr)")} مع ${T("Ni")}.</p>`,
+exam:["Classes of engineering materials: <b>Metals, Ceramics, Polymers, Composites</b>.","<b>Low carbon steel</b> &lt; 0.2% C (nails, wire, pipe) · <b>Medium</b> 0.2–0.8% (gears, shafts, axles) · <b>High</b> 0.8–1.2% (hammers, chisels, springs).","<b>Cast irons</b>: high C ~2–4%, about 300°C lower melting point than steel, suitable for casting.","<b>Ceramics</b>: compounds of metallic and non-metallic elements; very hard, brittle, insulators."]},
+{id:"prop",h:"خواص الخامات",en:"Properties of Materials",body:`
+<p>عندنا <b>خواص ميكانيكية</b> ${T("Mechanical")} (المادة بتتصرف إزاي تحت الأحمال) و<b>خواص فيزيائية</b> ${T("Physical")} (الكثافة، نقطة الانصهار، التمدد الحراري، التوصيل، المغناطيسية).</p>
+<div class="tbl"><table class="stack"><thead><tr><th>الخاصية</th><th>بالعربي</th><th>معناها ببساطة</th></tr></thead><tbody>
+<tr><td>${T("Elasticity")}</td><td>المرونة</td><td>تتشكل تحت الحمل وترجع لشكلها الأصلي تمامًا لما الحمل يتشال (زي الأستيك).</td></tr>
+<tr><td>${T("Plasticity")}</td><td>اللدونة</td><td>تتشكل وتفضل على شكلها الجديد حتى بعد ما الحمل يتشال (زي الصلصال).</td></tr>
+<tr><td>${T("Ductility")}</td><td>المطيلية</td><td>تتشكل كتير <b>قبل ما تتكسر</b>. بتتقاس من الـ ${T("strain at fracture")}. مثال: ${T("low carbon steel")}، ألومنيوم، لبانة.</td></tr>
+<tr><td>${T("Brittleness")}</td><td>القصافة</td><td>عكس المطيلية: تتكسر من غير ما تتشكل. زجاج، سيراميك، ${T("high carbon steel")}.</td></tr>
+<tr><td>${T("Hardness")}</td><td>الصلادة</td><td>مقاومة الخدش والتغلغل والتآكل ${T("indentation, abrasion, wear")}. بتتقاس بـ ${T("Rockwell")} و ${T("Brinell")}.</td></tr>
+<tr><td>${T("Toughness")}</td><td>المتانة</td><td>قدرة المادة إنها <b>تمتص طاقة</b> لحد الكسر. بتتقاس بالمساحة تحت منحنى ${T("stress-strain")} أو باختبار ${T("Charpy")}.</td></tr>
+<tr><td>${T("Strength")}</td><td>المقاومة</td><td>تستحمل حمل من غير ما تنهار أو تتشكل لدنيًا.</td></tr>
+<tr><td>${T("Stiffness")}</td><td>الجساءة</td><td>مقاومة التشكل <b>المرن</b> ${T("elastic deformation")}.</td></tr>
+</tbody></table></div>
+<p>الاختبارات: <b>ميكانيكية</b> (${T("tensile, bend, compressive, fracture")} على ${T("universal testing machine")})، <b>كيميائية</b> (${T("X-ray")}، تآكل)، و<b>بصرية</b> (ميكروسكوب ضوئي، ${T("SEM")}، ${T("TEM")}).</p>`,
+exam:["<b>Hardness</b>: resistance to indentation, abrasion and wear (Rockwell, Brinell).","<b>Ductility</b>: ability to deform before failure, read from the strain at fracture.","<b>Toughness</b>: ability to absorb energy (area under stress–strain curve, Charpy test).","<b>Strength</b>: ability to withstand an applied load without failure or plastic deformation.","<b>Yield strength</b>: resistance to plastic deformation. <b>Stiffness</b>: resistance to elastic deformation."]}
+],
+lab:"intro",
+quiz:[
+{q:"Manufacturing means transforming materials into products of ______.",o:["lower cost","increased value","same value","smaller size"],a:1,e:"التعريف في المحاضرة: transforming materials into products of increased value."},
+{q:"The word 'manufacture' comes from Latin words meaning:",o:["made by machine","made by hand","made by fire","made by force"],a:1,e:"manus = إيد، factus = اعمل، يعني made by hand."},
+{q:"Starting material in particulate processing is:",o:["Liquid metal","Ductile solid","Powders","Sheets"],a:2,e:"Particulate = بودرة بتتضغط وبعدين تتسخن (sintering)."},
+{q:"In deformation processes, the applied forces must exceed the material's:",o:["Hardness","Yield strength","Density","Melting point"],a:1,e:"علشان الشكل يتغيّر بشكل دائم لازم القوة تعدّي الـ yield strength."},
+{q:"Resistance of a material against any external force is termed:",o:["Stiffness","Malleability","Strength","Hardness"],a:2,e:"Strength = مقاومة الأحمال الخارجية."},
+{q:"The property of a material to resist elastic deformation is:",o:["Stiffness","Hardness","Malleability","Strength"],a:0,e:"Stiffness (الجساءة) = مقاومة التشكل المرن."},
+{q:"The ability of a material to resist plastic deformation is known as:",o:["Tensile strength","Yield strength","Modulus of elasticity","Impact strength"],a:1,e:"Yield strength هي الحد اللي بعده المادة تتشكل لدنيًا."},
+{q:"Medium carbon steel (0.2–0.8% C) is used for:",o:["Nails and wire","Gears, shafts and axles","Hammers and springs","Glass"],a:1,e:"Medium-C لما نحتاج strength أعلى: gears, shafts, axles."},
+{q:"How much carbon is present in cast irons?",o:["Less than 0.05%","Up to 1.5%","1.5% to 2%","More than 2%"],a:3,e:"الزهر فيه حوالي 2–4% كربون."},
+{q:"The primary element used for making stainless steel is:",o:["Vanadium","Indium","Chromium","Zirconium"],a:2,e:"Stainless = Cr + Ni."},
+{q:"Which carbide is used for cutting tools?",o:["Chromium carbide","Silicon carbide","Tungsten carbide","Vanadium carbide"],a:2,e:"Tungsten carbide (WC) أشهر خامة لأقلام القطع (هتشوفها تاني في الخراطة)."},
+{q:"Ceramics are generally:",o:["Soft and ductile","Very hard and brittle","Weak with poor heat resistance","Good electrical conductors"],a:1,e:"السيراميك: صلد جدًا بس قصيف، عازل، ويستحمل الحرارة."},
+{q:"Titanic sank in 1912 partly because its steel:",o:["was too soft","underwent brittle fracture at low temperature","was too expensive","melted"],a:1,e:"صلب فيه كبريت وفسفور زيادة بقى قصيف في المية الساقعة."},
+{q:"Toughness is the ability of a material to:",o:["resist scratching","absorb energy","conduct heat","resist corrosion"],a:1,e:"Toughness = امتصاص الطاقة لحد الكسر (Charpy test)."},
+{q:"Why are pure metals not frequently used in engineering applications?",o:["Softness","Hardness","Brittleness","Luster"],a:0,e:"المعادن النقية طرية، علشان كده بنعمل منها alloys."},
+{q:"Grey cast iron gets its name because its structure contains:",o:["Chromium","Graphite","Sand","Oxygen"],a:1,e:"الجرافيت بيدي سطح الكسر لون رمادي = Grey iron."}
+]});
+
+/* ============ 2. CASTING ============ */
+L.push({id:"casting",n:"Lec 2-3",ar:"السباكة",en:"Metal Casting",
+idea:`${T("Casting")} = <b>دوّب</b> المعدن ${T("Melt")}، <b>صُبّه</b> في قالب ${T("Pour")}، <b>سيبه يجمد</b> ${T("Let it freeze")}. القطعة اللي بتطلع اسمها برضه ${T("casting")}.`,
+secs:[
+{id:"types",h:"أنواع السباكة",en:"Shape Casting Processes",body:`
+<p>السؤال الأهم: <b>القالب بيتكسر ولا بيتعاد استخدامه؟</b></p>
+<div class="kv"><div><h4>${T("Expendable Mold")}</h4>القالب بيتكسر علشان نطلّع القطعة.<br>• ${T("Permanent pattern")}: ${T("Sand casting")}، ${T("Plaster molding")}<br>• ${T("Expendable pattern")}: ${T("Lost foam")}، ${T("Lost wax (Investment)")}</div>
+<div><h4>${T("Permanent Mold")}</h4>القالب من الصلب وبيتعاد استخدامه.<br>• ${T("Gravity permanent mold")}<br>• ${T("Die casting")}: ${T("Hot chamber")} و ${T("Cold chamber")}<br>• ${T("Centrifugal casting")}</div></div>
+<div class="tip">${T("Sand")} و ${T("Investment")} و ${T("Lost foam")} كلهم بيملوا القالب <b>بالجاذبية</b> ${T("gravity")}، والقالب بيتكسر، والمعدن بيمشي ببطء، والحيطان سميكة، والـ ${T("cycle time")} أطول من ${T("die casting")} لأن خامة القالب مش بتسحب الحرارة بسرعة.</div>`,
+exam:["<b>Casting</b>: process in which molten metal flows by gravity or other force into a mold where it solidifies in the shape of the mold cavity.","Steps: <b>Melt</b> the metal → <b>Pour</b> it into a mold → <b>Let it freeze</b>.","Expendable mold (sand, investment, lost foam) vs Permanent mold (die, centrifugal)."]},
+{id:"sand",h:"السباكة الرملية",en:"Sand Casting",body:`
+<p>أشهر طريقة سباكة في العالم (أغلب الأطنان اللي بتتسبك). تقدر تسبك بيها <b>تقريبًا أي سبيكة</b> حتى اللي درجة انصهارها عالية زي الصلب والنيكل والتيتانيوم، وأي حجم، ومن قطعة واحدة لملايين.</p>
+<p><b>إزاي القالب بيتعمل؟</b> بنحط ${T("pattern")} (نموذج بشكل القطعة) ونكبس الرمل حواليه، وبعدين نفتح القالب نصّين: النص العلوي اسمه ${T("cope")} والسفلي ${T("drag")}، ونشيل النموذج فيفضل مكانه فاضي ${T("cavity")}. ولازم يكون فيه نظام صب ${T("gating system")} و ${T("riser")}. ولو القطعة مجوفة من جوه بنحط ${T("core")}. وكل قطعة محتاجة قالب رمل جديد.</p>
+<div class="kv"><div><h4>${T("Sprue")}</h4>الممر الرأسي اللي بنصب فيه.</div><div><h4>${T("Runner / Gate")}</h4>القناة الأفقية اللي توصل المعدن للتجويف.</div><div><h4>${T("Riser")}</h4>خزان معدن زيادة بيعوّض الانكماش ${T("shrinkage")} وقت التجمد.</div><div><h4>${T("Core")}</h4>بيعمل التجويف الداخلي للقطع المجوفة، والـ ${T("undercuts")}، والفتحات العميقة.</div></div>
+<div class="two"><div><h4>${T("Advantages")}</h4>قالب رخيص، أشكال معقدة، كل السبائك، أي مقاس، اقتصادي في الكميات القليلة.</div><div><h4>${T("Disadvantages")}</h4>تكلفة القطعة أعلى، شغل يدوي كتير، بطيء، سطح خشن ${T("rough surface")}، تفاوت أبعاد كبير ${T("loose tolerances")}، حيطان سميكة (0.120").</div></div>`,
+exam:["Steps in sand casting: pour → solidify → break up the mold → clean and inspect → separate gating and riser → (heat treatment sometimes).","<b>Cope</b> = upper half, <b>Drag</b> = lower half, <b>Sprue</b> = vertical passage.","<b>Core</b> provides the main internal cavity for hollow casting.","<b>Permeability</b>: property of moulding sand to allow gases to escape easily."]},
+{id:"invest",h:"السباكة بالشمع المفقود",en:"Investment (Lost Wax) Casting",body:`
+<p>بنعمل نموذج من <b>الشمع</b>، ونجمّع كذا نموذج في شكل شجرة ${T("wax tree")}، نغطيها بطبقة <b>سيراميك</b>، نسخّن فالشمع يسيح ويطلع (علشان كده اسمها <b>المفقود</b>)، نصب المعدن، وبعد ما يجمد نكسر السيراميك.</p>
+<p>مميزات: دقة أبعاد عالية، أشكال معقدة جدًا، وتنفع مع خامات درجة حرارتها عالية جدًا زي ${T("Titanium")}. عيوب: الدورة طويلة فتكلفة القطعة عالية، والقالب مش بيتعاد.</p>`,
+exam:["Investment casting steps: wax pattern → wax tree → coat with ceramic → melt out wax → pour metal → break off ceramic.","Used for shapes that are very complex and intricate; good dimensional accuracy."]},
+{id:"perm",h:"القوالب الدائمة والـ Die casting",en:"Permanent Mold & Die Casting",body:`
+<p>${T("Permanent mold")}: القالب صلب، بيتفتح ومش بيتكسر، وبيتملي <b>بالجاذبية</b>، والصلب بيوصّل الحرارة كويس.</p>
+<p>${T("Die casting")}: المعدن السايح بيتحقن <b>بسرعة وبضغط عالي</b> في قالب صلب ${T("die")}. الضغط العالي هو اللي بيميّزه عن باقي الطرق.</p>
+<div class="kv"><div><h4>${T("Hot chamber")}</h4>للـ ${T("Zn")} وسبائكه (والمعادن الواطية زي الرصاص والقصدير). الفرن <b>جوه</b> الماكينة والمعدن بيتحقن مباشرة. سريع: 15 دورة في الدقيقة للقطع الصغيرة.</div>
+<div><h4>${T("Cold chamber")}</h4>للـ ${T("Al, Mg, Zn")}. الفرن <b>منفصل</b> عن الماكينة: المعدن بيتصب في أسطوانة وبعدين يتزق في القالب.</div></div>
+<p><b>مميزات</b> الـ ${T("die casting")}: إنتاج عالي وأوتوماتيك، حيطان رفيعة جدًا (0.020")، سطح ناعم، اقتصادي للكميات الكبيرة. <b>عيوب</b>: تكلفة القالب عالية، وقت تجهيز شهور، الحجم محدود (أقل من 25 lb)، ومعادن درجة انصهارها واطية بس.</p>
+<p>${T("Centrifugal casting")}: القالب بيلف بسرعة فالمعدن يتزق على الحيطة. بيتعمل بيه <b>المواسير الطويلة</b> من غير ${T("core")}، والشوائب الخفيفة بتتجمع في <b>المنتصف</b> (السطح الداخلي).</p>`,
+exam:["<b>Die casting</b>: liquid metal injected into a reusable steel mold very quickly with high pressure.","<b>Hot chamber</b>: Zn alloys, metal injected directly from melt zone. <b>Cold chamber</b>: Al, Mg; melting pot separate from the machine.","Water pipes of large length and diameter are made by <b>centrifugal casting</b> (no core is used)."]},
+{id:"def",h:"عيوب السباكة",en:"Casting Defects",body:`
+<div class="tbl"><table class="stack"><thead><tr><th>Defect</th><th>إيه اللي حصل</th></tr></thead><tbody>
+<tr><td>${T("Misrun")}</td><td>المعدن جمد <b>قبل ما يملا</b> التجويف كله.</td></tr>
+<tr><td>${T("Cold shut")}</td><td>سيلين معدن اتقابلوا بس ما التحموش لأنهم جمدوا بدري.</td></tr>
+<tr><td>${T("Sand blow")}</td><td>فقاعة غاز كبيرة شكلها بالونة من غازات القالب.</td></tr>
+<tr><td>${T("Pin holes")}</td><td>فقاعات غاز صغيرة كتير تحت السطح.</td></tr>
+<tr><td>${T("Shrinkage cavity")}</td><td>تجويف من انكماش المعدن وهو بيجمد، لأن مفيش معدن كفاية في آخر حتة بتجمد.</td></tr>
+<tr><td>${T("Penetration")}</td><td>المعدن سيولته عالية فدخل في الرمل وبقى السطح خليط معدن ورمل.</td></tr>
+<tr><td>${T("Mold shift")}</td><td>"درجة" عند خط الفصل لأن الـ ${T("cope")} اتزحلق على الـ ${T("drag")}.</td></tr>
+</tbody></table></div>`,
+exam:["<b>Misrun</b>: casting solidified before completely filling the mold cavity.","<b>Mold shift</b>: step at parting line caused by sidewise displacement of cope and drag.","Blow holes are caused by excessive moisture, low permeability, excessive fine grains."]}
+],
+lab:"casting",
+quiz:[
+{q:"Sprue in casting refers to:",o:["Gate","Runner","Riser","Vertical passage"],a:3,e:"الـ sprue هو الممر الرأسي اللي بنصب فيه."},
+{q:"The upper half of a sand mold is called the:",o:["Drag","Cope","Core","Riser"],a:1,e:"Cope فوق، Drag تحت."},
+{q:"In permanent mould casting:",o:["Molten metal is fed into a metallic mould by gravity","Metal is forced into the mould under high pressure","The mould is destroyed after each part","A wax pattern is used"],a:0,e:"Permanent mold = قالب معدني + جاذبية. الضغط العالي ده die casting."},
+{q:"In die casting process:",o:["Metal is fed by gravity","Metal is forced into the mould under high pressure","Sand mould is used","Mould rotates at high speed"],a:1,e:"الضغط العالي هو اللي بيميّز die casting."},
+{q:"Investment casting is used for:",o:["Mass production of simple shapes","Shapes that are very complex and intricate","Very large castings only","Water pipes"],a:1,e:"الشمع المفقود للأشكال المعقدة جدًا وبدقة عالية."},
+{q:"The hot chamber die casting method is used mainly for:",o:["Steel","Zinc (and low-melting alloys)","Titanium","Cast iron"],a:1,e:"Hot chamber للـ Zn والمعادن الواطية."},
+{q:"In cold chamber die casting:",o:["The melting pot is integral with the machine","The melting pot is separate from the machine","No pressure is used","Only zinc is cast"],a:1,e:"Cold chamber: الفرن منفصل والمعدن بيتصب في أسطوانة."},
+{q:"Water pipes of large length and diameter are made by:",o:["Centrifugal casting","Sand casting","Forging","Die casting"],a:0,e:"اللف بيزق المعدن على الحيطة فيعمل ماسورة من غير core."},
+{q:"In centrifugal castings, the impurities are:",o:["Uniformly distributed","Collected at the centre of the casting","Forced to the outer surface","Removed by the core"],a:1,e:"الشوائب أخف فبتتجمع ناحية المركز (السطح الداخلي)."},
+{q:"Permeability of moulding sand means its ability to:",o:["hold grains together","allow gases to escape easily","resist heat","be reused"],a:1,e:"Permeability = نفاذية: تسيب الغازات تخرج."},
+{q:"Patterns made in two or more pieces are called:",o:["Solid patterns","Split patterns","Loose piece patterns","Wax patterns"],a:1,e:"Split = متقسم لأجزاء."},
+{q:"Which is NOT a requirement of a good pattern?",o:["Light in weight","Smooth surface","Low strength so it breaks easily","Accurate dimensions"],a:2,e:"النموذج لازم يكون قوي علشان يتعاد استخدامه، مش ضعيف."},
+{q:"A casting that solidified before completely filling the mold is a:",o:["Cold shut","Misrun","Sand blow","Mold shift"],a:1,e:"Misrun = المعدن مالحقش يملا."},
+{q:"Blow holes in casting are caused by:",o:["Excessive moisture","Low permeability","Excessive fine grains","All of the above"],a:3,e:"كلهم بيحبسوا الغاز جوه القالب."},
+{q:"Sand in its natural moist state is called:",o:["Green sand","Loam sand","Dry sand","Core sand"],a:0,e:"Green sand = رمل رطب طبيعي (مش لونه أخضر!)."},
+{q:"Which casting process has practically no size and shape limits?",o:["Sand casting","Die casting","Investment casting","Hot chamber"],a:0,e:"Sand casting: unlimited size."},
+{q:"A main disadvantage of die casting is:",o:["Rough surface","High tooling cost","Slow production","Thick walls"],a:1,e:"القالب الصلب غالي ومحتاج شهور."}
+]});
+
+/* ============ 3. WELDING ============ */
+L.push({id:"welding",n:"Lec 5",ar:"اللحام",en:"Welding Processes",
+idea:`${T("Welding")}: مصدر حرارة مركّز <b>يدوّب</b> منطقة اللحام، والمنطقة الدايبة <b>تجمد</b> فتربط القطعتين. أحيانًا بنضيف ${T("filler material")} يقوّي اللحام.`,
+secs:[
+{id:"types",h:"أنواع اللحام",en:"Types of Welding",body:`
+<div class="kv"><div><h4>${T("Fusion welding")}</h4>بنستخدم <b>حرارة</b> تدوّب المعدن الأساسي ${T("base metal")} وممكن نضيف ${T("filler")}. مصادر الحرارة: غاز ${T("oxyacetylene")}، قوس كهربي ${T("electric arc")}، ${T("thermit")}، ${T("laser")}.</div>
+<div><h4>${T("Solid-state welding")}</h4><b>حرارة وضغط أو ضغط بس</b>، ودرجة الحرارة <b>ما توصلش</b> لنقطة الانصهار. زي ${T("friction welding")}.</div></div>
+<p>وفيه كمان ${T("Brazing")} و ${T("Soldering")}: هنا المعدن الأساسي <b>مش بيسيح خالص</b>، اللي بيسيح هو الـ ${T("filler")} بس.</p>`,
+exam:["<b>Fusion welding</b>: uses heat to melt the base metals and may add a filler metal.","<b>Solid-state welding</b>: uses heat and pressure, or pressure alone; temperature does not reach the melting point."]},
+{id:"arc",h:"اللحام بالقوس الكهربي SMAW",en:"Shielded Metal Arc Welding",body:`
+<p>الكهربا بتعدي في ${T("electrode")} (سيخ اللحام) وتنط بينه وبين الشغلانة فيتعمل <b>قوس</b> ${T("arc")} حرارته حوالي <b>3800°C</b>. الحرارة دي بتدوّب طرف الإلكترود والشغلانة. الإلكترود هنا ${T("consumable")} (بيتصرف وبيبقى هو الـ ${T("filler")}). الاسم التاني: ${T("MMAW: Manual Metal Arc Welding")} أو ${T("Stick")}.</p>
+<p>التيار <b>عالي الشدة</b> (100–1000 أمبير) و<b>جهد واطي</b> (40–80 فولت)، ممكن ${T("AC")} أو ${T("DC")}.</p>
+<p>الإلكترود متغطي ببودرة اسمها ${T("flux")}. فايدتها: 1) تثبّت القوس، 2) تحجب الهوا، 3) تسهّل بداية القوس، 4) تطرد الخبث والشوائب، 5) تبرّد اللحام بالتدريج. والفلكس لما يسيح بيعمل طبقة <b>خبث</b> ${T("slag")} فوق اللحام تحميه من الأكسدة، وبعد ما يبرد بنشيلها بـ ${T("chipping hammer")} وفرشة سلك.</p>
+<div class="two"><div><h4>${T("Advantages")}</h4>بسيط، أجهزته متنقلة ورخيصة، ينفع لمعادن كتير، وفي أي وضع. ممتاز <b>برّه في الهوا</b> لأن الحماية من الفلكس مش من غاز يطير.</div><div><h4>${T("Disadvantages")}</h4>صعب يبقى أوتوماتيك (الإلكترود قصير)، بطيء، والعيوب بتزيد وقت تغيير الإلكترود.</div></div>`,
+exam:["SMAW: electric arc between a <b>flux-coated consumable electrode</b> and the work.","Slag forms over the bead and is removed by a <b>chipping hammer</b>.","Arc welding current: high (100–1000 A), low voltage (40–80 V)."]},
+{id:"mig",h:"MIG و TIG",en:"Inert Gas Welding",body:`
+<p>معادن زي ${T("Al")} و ${T("Ti")} بتعمل طبقة أكسيد بسرعة، فلازم نحيط بركة اللحام بغاز <b>خامل</b> ${T("inert gas")} زي ${T("Argon")} (وكمان ${T("helium, CO₂")}).</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>${T("MIG / GMAW")}</th><th>${T("TIG / GTAW")}</th></tr></thead><tbody>
+<tr><td>الاسم</td><td>${T("Metal Inert Gas")} = ${T("Gas Metal Arc Welding")}</td><td>${T("Tungsten Inert Gas")} = ${T("Gas Tungsten Arc Welding")}</td></tr>
+<tr><td>الإلكترود</td><td><b>${T("Consumable")}</b>: سلك بيتغذّى باستمرار من بكرة</td><td><b>${T("Non-consumable")}</b>: تنجستن (ينصهر عند 3410°C)</td></tr>
+<tr><td>الـ Filler</td><td>السلك نفسه</td><td>اختياري، بيتضاف من سيخ منفصل</td></tr>
+<tr><td>مميزات</td><td>سريع، مفيش ${T("slag")}، عامل أقل مهارة، ينفع للروبوت والألواح السميكة</td><td>مفيش خبث، ينفع لمعادن مختلفة، مش محتاج تنضيف</td></tr>
+<tr><td>عيوب</td><td>تجهيز معقد وتكلفة أولية عالية</td><td>الأجهزة غالية وبطيء</td></tr>
+<tr><td>استخدام</td><td>المعادن التجارية</td><td>ألومنيوم و ${T("stainless steel")}</td></tr></tbody></table></div>`,
+exam:["<b>MIG</b> uses a consumable electrode (filler wire) fed continuously; inert gas typically Argon.","<b>TIG</b> uses a non-consumable tungsten electrode; filler (if used) added from a separate rod."]},
+{id:"gas",h:"لحام الغاز والثرميت",en:"Oxyfuel & Thermit Welding",body:`
+<p>${T("Oxyacetylene")}: لهب من حرق ${T("acetylene")} مع ${T("oxygen")} حرارته حوالي <b>3200°C</b>. فيه 3 أنواع لهب (جرّبهم في المعمل):</p>
+<div class="kv"><div><h4>${T("Neutral")}</h4>الغاز كله بيتحرق، 100% حرارة. اللهب المثالي، للصلب الكربوني والزهر.</div><div><h4>${T("Reducing / Carburizing")}</h4>أسيتيلين زيادة. للمعادن واطية الانصهار زي الألومنيوم.</div><div><h4>${T("Oxidizing")}</h4>أكسجين زيادة. للنحاس الأصفر ${T("brass")} والزنك.</div></div>
+<p>مميزات الغاز: كل أنواع الوصلات، اللهب سهل التحكم، مناسب للصاج الرفيع، متنقل. عيوب: بطيء، تشوّه أكتر، مش للقطاعات السميكة ولا الصلب عالي المقاومة.</p>
+<p>${T("Thermit welding")}: الحرارة جاية من <b>تفاعل كيميائي طارد للحرارة</b> ${T("exothermic")} بين بودرة ${T("Al")} و ${T("Fe₃O₄")} (1 : 3). بنولّعه بـ ${T("barium peroxide")} وتوصل الحرارة ~3000°C. استخدامه الأشهر: <b>لحام قضبان السكة الحديد</b> في الموقع وتصليح الشروخ في المسبوكات الكبيرة.</p>`,
+exam:["Oxyacetylene flame temperature ≈ <b>3200°C</b>.","<b>Thermit</b>: heat from exothermic reaction of Al and Fe₃O₄; used for joining railroad rails."]},
+{id:"res",h:"لحام المقاومة والاحتكاك",en:"Resistance & Friction Welding",body:`
+<p>${T("Resistance welding")}: حرارة + ضغط، والحرارة جاية من <b>مقاومة المعدن للتيار</b> عند نقطة اللحام. أشهر نوع ${T("Spot welding")}: قطبين، السفلي ثابت والعلوي بيضغط، للوصلات المتراكبة ${T("lap joint")} في الصاج الرفيع (لحد 10 mm). مستخدم جدًا في <b>صناعة العربيات</b>.</p>
+<p>${T("Friction welding (FRW)")}: قطعة بتلف وتحتك بالتانية لحد ما تسخن، نوقف اللف ونضغط. <b>مفيش انصهار</b>، ولا ${T("filler")} ولا ${T("flux")} ولا غاز، وينفع للمعادن <b>المختلفة</b>. عيوبه: لازم قطعة منهم تكون دوّارة، والـ ${T("flash")} لازم يتشال، والطول بيقصر.</p>
+<p>${T("Friction stir welding (FSW)")}: <b>أداة منفصلة</b> بتلف وتمشي على خط الوصلة وتقلّب المعدن. للألومنيوم في الطيارات والعربيات والسفن. عيبه: بيسيب <b>خرم</b> ${T("exit hole")} في الآخر ومحتاج تثبيت قوي.</p>`,
+exam:["<b>Resistance welding</b>: heat generated by resistance to electrical current at the weld point + pressure.","<b>Friction welding</b>: solid-state; no melting, no filler, no flux; can join dissimilar metals.","<b>FSW</b>: heat generated by a separate rotating wear-resistant tool; leaves an exit hole."]},
+{id:"braze",h:"Brazing و Soldering",en:"Brazing & Soldering",body:`
+<p>في الاتنين المعدن الأساسي <b>مش بيسيح</b>، والـ ${T("filler")} بيدخل الوصلة بالخاصية الشعرية ${T("capillary action")}. الفيصل هو <b>450°C</b>:</p>
+<div class="kv"><div><h4>${T("Brazing")} (لحام المونة)</h4>الـ filler بيسيح <b>فوق 450°C</b> وتحت انصهار المعدن الأساسي. سبائك نحاس وفضة وألومنيوم. ينفع للمعادن المختلفة.</div><div><h4>${T("Soldering")} (لحام القصدير)</h4>الـ solder بيسيح <b>عند 450°C أو أقل</b>.</div></div>
+<p>مقارنة مع اللحام العادي: في ${T("brazing/soldering")} التشوّه أقل لأن الحرارة أقل، والـ filler لازم يكون غير حديدي، وبنستخدم ${T("flux")} (${T("borax")}، ${T("boric acid")}) يمنع الأكسدة.</p>
+<h3>العيوب والفحص</h3>
+<p>عيوب: ${T("Incomplete fusion")}، ${T("Imperfect shape")}، ${T("Arc strikes")}، ${T("Spatter")}، ${T("Undercut")}، ${T("Porosity")}. الفحص: ${T("Visual")}، ${T("Nondestructive (NDT)")} من غير ما نبوّظ القطعة، و ${T("Destructive")}.</p>`,
+exam:["<b>Brazing</b>: filler liquidus above 450°C and below solidus of base metal.","<b>Soldering</b>: filler (solder) liquidus not exceeding 450°C.","In brazing/soldering the base metal does <b>not</b> melt; joint by capillary action."]}
+],
+lab:"welding",
+quiz:[
+{q:"The full form of MMAW is:",o:["Mechanical material arc welding","Mechanical manual arc welding","Manual metal arc welding","Metal mixed arc welding"],a:2,e:"MMAW = Manual Metal Arc Welding = SMAW."},
+{q:"Which of the following is NOT a joining process?",o:["Welding","Brazing","Soldering","Casting"],a:3,e:"Casting عملية تشكيل مش ربط."},
+{q:"In which joining process is the temperature highest?",o:["Arc welding","Brazing","Soldering","All equal"],a:0,e:"القوس ~3800°C."},
+{q:"In which process is using filler material a must?",o:["Soldering","Brazing","Both soldering and brazing","Friction welding"],a:2,e:"في الاتنين المعدن الأساسي مش بيسيح فلازم filler."},
+{q:"In which process does the base metal melt?",o:["Brazing","Soldering","Both","Thermit welding"],a:3,e:"Thermit لحام انصهاري، المعدن الأساسي بيسيح."},
+{q:"The full form of GMAW is:",o:["Gun metal arc welding","Gas metal arc welding","Gas manual arc welding"],a:1,e:"GMAW = MIG."},
+{q:"Is the electrode consumable in MMAW?",o:["Yes","No"],a:0,e:"أيوه، بيسيح وبيبقى هو الـ filler."},
+{q:"The chipping hammer is used to:",o:["Remove the slag","Hold the electrode","Clean the work table"],a:0,e:"بنكسر بيه طبقة الـ slag."},
+{q:"Through chemical reaction, heat is produced in ______ welding.",o:["Resistance","Thermit","Tungsten arc","Spot"],a:1,e:"Al + Fe₃O₄ تفاعل طارد للحرارة."},
+{q:"In oxy-acetylene welding, flame temperature is about ___ °C.",o:["200-300","1200-1300","2200-2300","3200-3300"],a:3,e:"~3200°C."},
+{q:"TIG welding uses:",o:["A consumable wire electrode","A non-consumable tungsten electrode","A flux-coated stick","No electrode"],a:1,e:"التنجستن مش بيسيح."},
+{q:"The usual inert gas in MIG/TIG welding is:",o:["Oxygen","Argon","Acetylene","Hydrogen"],a:1,e:"Argon."},
+{q:"The flame used to weld aluminium (low-melting metals) is:",o:["Neutral","Carburizing (reducing)","Oxidizing"],a:1,e:"Reducing/carburizing للمعادن واطية الانصهار."},
+{q:"Soldering filler metal melts at:",o:["Above 450°C","Not exceeding 450°C","Above the base metal melting point","3200°C"],a:1,e:"Soldering ≤ 450°C، Brazing > 450°C."},
+{q:"Spot welding is mainly used for:",o:["Thick castings","Lap joints of thin sheets","Railway rails","Pipes"],a:1,e:"صاج رفيع متراكب، زي جسم العربية."},
+{q:"Which is TRUE about friction welding?",o:["Base metals melt","Filler and flux are required","It can join dissimilar metals","Both parts must be flat"],a:2,e:"Solid-state، من غير filler، وبيربط معادن مختلفة."},
+{q:"Which welding defects are these: undercut and porosity?",o:["Only undercut","Only porosity","Both are welding defects"],a:2,e:"الاتنين عيوب لحام."}
+]});
+
+/* ============ 4. FORMING ============ */
+L.push({id:"forming",n:"Lec 7",ar:"تشكيل المعادن",en:"Metal Forming",
+idea:`${T("Metal forming")} = نغيّر شكل المعدن <b>من غير ما نقطع منه</b>، باستخدام ${T("plastic deformation")}. أداة اسمها ${T("die")} بتضغط لحد ما الإجهاد يعدّي الـ ${T("yield strength")}، فالمعدن ياخد شكل الـ die.`,
+secs:[
+{id:"basics",h:"الأساسيات",en:"Foundations",body:`
+<p>على منحنى ${T("stress-strain")}: قبل ${T("yield")} المعدن ${T("elastic")} بيرجع زي ما كان. بعد ${T("yield")} بقى ${T("plastic")} والتغيير <b>دائم</b>، وده اللي بنشتغل فيه في التشكيل.</p>
+<p>الخامة المثالية للتشكيل: ${T("LOW yield strength")} (قوة أقل) و ${T("HIGH ductility")} (تتشكل كتير من غير ما تتكسر)، زي الصلب منخفض الكربون والألومنيوم. والحرارة بتزوّد الـ ductility وبتقلّل الـ yield strength. وكمان مهم: سرعة التشكيل ${T("strain rate")} والاحتكاك ${T("friction")}.</p>
+<p>4 أنواع إجهاد: ${T("Compression")} (درفلة، حدادة، بثق)، ${T("Tension")} (سحب سلك)، ${T("Bending")} (شد + ضغط)، ${T("Shear")} (قص الصاج).</p>
+<p><b>ليه التشكيل مهم؟</b> ${T("Net shape")} (القطعة بتطلع قريبة من شكلها النهائي)، إنتاج عالي، ربح عالي، هالك قليل ${T("low scrap")} لأن مفيش رايش، وخواص أحسن بسبب ${T("work hardening")}.</p>`,
+exam:["<b>Metal forming</b>: large group of processes in which <b>plastic deformation</b> is used to change the shape of metal workpieces.","Ideal forming material: <b>low yield strength</b> and <b>high ductility</b>.","The volume of metal entering the rolling stand remains <b>the same</b> after rolling (volume constancy)."]},
+{id:"temp",h:"سلّم الحرارة",en:"Cold, Warm & Hot Working",body:`
+<p>${T("Tm")} = درجة الانصهار بالكلفن. ${T("Cold")} في درجة حرارة الغرفة، ${T("Warm")} من حوالي <b>0.3 Tm</b>، ${T("Hot")} فوق <b>0.5 Tm</b> (درجة إعادة التبلور ${T("recrystallization")}).</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>${T("Cold")}</th><th>${T("Warm")}</th><th>${T("Hot")}</th></tr></thead><tbody>
+<tr><td>مميزات</td><td>دقة أعلى، سطح أنعم، مقاومة وصلادة أعلى، مش محتاج تسخين</td><td>قوى أقل، أشكال أعقد، من غير ${T("annealing")}</td><td>تغيير شكل كبير، قوى أقل، المعادن القصيفة تتشكل، مفيش ${T("work hardening")}</td></tr>
+<tr><td>عيوب</td><td>قوى عالية، تشكيل محدود، أحيانًا محتاج ${T("annealing")}</td><td>محتاج أفران</td><td>دقة أقل، طاقة أكتر، ${T("oxide scale")} وسطح خشن، عمر العدة أقل</td></tr></tbody></table></div>
+<div class="tip">${T("Warm working")} بيتعمل علشان يتفادى عيوب الاتنين: الـ cold والـ hot.</div>`,
+exam:["<b>Hot working</b>: plastic deformation above the recrystallization temperature (~0.5 Tm).","<b>Cold working</b>: better accuracy and surface finish, higher strength (strain hardening).","<b>Warm working</b> (≥0.3 Tm) eliminates drawbacks of both cold and hot working."]},
+{id:"bulk",h:"التشكيل الحجمي",en:"Bulk Deformation",body:`
+<p>${T("Bulk")}: قطع سميكة (${T("billets")}، بارات)، قوى ضغط ضخمة، تغيير شكل كبير، ونسبة مساحة السطح للحجم صغيرة.</p>
+<div class="kv">
+<div><h4>${T("Rolling")} الدرفلة</h4>رولّين بيلفوا ويعصروا اللوح فيبقى <b>أرفع وأطول</b>. أنواع المكن: ${T("Two-high")}، ${T("Three-high")}، ${T("Four-high")} (رولات شغل صغيرة مسنودة بـ ${T("backup rolls")})، ${T("Cluster (Sendzimir)")}. وفيه ${T("thread rolling")} و ${T("ring rolling")}.</div>
+<div><h4>${T("Forging")} الحدادة</h4>طرق أو كبس، غالبًا ساخن. ${T("Open die")}: قوالب مسطحة بسيطة، قطع كبيرة وكميات قليلة. ${T("Closed die")}: القالب فيه الشكل النهائي، دقيق وإنتاج عالي بس القالب غالي. أمثلة: مسامير، ${T("crankshaft")}، ${T("connecting rods")} (${T("drop forging")}).</div>
+<div><h4>${T("Extrusion")} البثق</h4>${T("Ram")} بيزق ${T("billet")} من فتحة ${T("die")} فيطلع قطاع <b>ثابت</b> طويل (زي معجون الأسنان). ${T("Direct")}: الكبّاس بيزق البيليت للأمام، احتكاك مع الـ ${T("container")} فمحتاج ضغط أعلى. ${T("Indirect")}: الـ die على كبّاس مجوّف، احتكاك عند الـ die بس.</div>
+<div><h4>${T("Drawing")} السحب</h4>بنشد السلك أو البار <b>بقوة شد</b> من فتحة أصغر. عادة على البارد. سطح ممتاز ودقة عالية، بس محتاج ${T("annealing")} بين المرات. للمواسير: ${T("floating plug")} أو ${T("moving mandrel")}.</div></div>
+<div class="tbl"><table class="stack"><thead><tr><th>Feature</th><th>${T("Hot rolling")}</th><th>${T("Cold rolling")}</th></tr></thead><tbody>
+<tr><td>Temperature</td><td>فوق recrystallization</td><td>تحت recrystallization</td></tr>
+<tr><td>Work hardening</td><td>لأ</td><td>أيوه</td></tr>
+<tr><td>Reduction per pass</td><td>كبير</td><td>صغير</td></tr>
+<tr><td>Thin sections</td><td>مش ممكن</td><td>ممكن</td></tr>
+<tr><td>Surface</td><td>${T("oxide scale")}، خشن</td><td>ناعم ونضيف</td></tr></tbody></table></div>
+<p>حدادة يدوية: ${T("Edging")}، ${T("Drawing out")} (يقلّل المقطع ويطوّل)، ${T("Fullering")}، ${T("Swaging")}، ${T("Piercing")}.</p>`,
+exam:["Hot rolling: heavy reduction possible, no work hardening; cold rolling: thin sections, smooth oxide-free surface.","Two types of extrusion: <b>direct</b> and <b>indirect</b>.","<b>Drawing</b>: metal pulled through a die by a tensile force.","Forging uses the <b>plasticity</b> of the material; connecting rods are made by <b>drop forging</b>."]},
+{id:"sheet",h:"تشغيل الصاج",en:"Sheet Metalworking",body:`
+<p>${T("Sheet metalworking")} = ${T("press-working")}: غالبًا على البارد بـ ${T("punch")} و ${T("die")}. نبدأ من صاج أو شرايط أو لفّات ${T("coils")}، ونسبة السطح للحجم كبيرة. القطع اسمها ${T("stampings")}.</p>
+<div class="kv"><div><h4>${T("Shearing")}</h4>قص بالـ punch والـ die. الخلوص ${T("clearance")} = <b>4–8%</b> من سُمك الصاج. عيوب: ${T("burrs")}.</div><div><h4>${T("Bending")}</h4>ثني على خط. مشكلته ${T("springback")}: الصاج بيرجع شوية بعد ما نشيل الحمل.</div><div><h4>${T("Deep drawing")}</h4>نسحب قرص صاج مسطح لكوباية مجوفة من غير لحام (زي علبة فلتر الزيت). عيوب: ${T("wrinkling")}، ${T("tearing")}، ${T("earing")}.</div><div><h4>${T("Spinning")}</h4>قرص بيلف على ${T("mandrel")} وأداة بتضغطه. للأشكال <b>الدايرية بس</b> (أواني الطبخ).</div></div>
+<h3>صيد العيوب ${T("Defect hunt")}</h3>
+<p>${T("Rolling")}: ${T("wavy edges")}، ${T("zipper cracks")}، ${T("edge cracks")}، ${T("alligatoring")}. ${T("Forging")}: ${T("laps")}. ${T("Extrusion")}: ${T("surface cracking")}، ${T("piping")}، ${T("chevron cracking")}. ${T("Deep drawing")}: ${T("wrinkling")}، ${T("tearing")}، ${T("earing")}.</p>
+<div class="tip">القاعدة: <b>شروخ</b> = المعدن خلص منه الـ ductility. <b>تجاعيد</b> = صاج رفيع اتلوى تحت ضغط.</div>`,
+exam:["Shearing clearance = <b>4–8%</b> of sheet thickness.","Sheet processes: shearing, bending, deep drawing, spinning (usually cold, punch and die).","Bending limitation: <b>springback</b>. Deep drawing defects: wrinkling, tearing, earing."]}
+],
+lab:"forming",
+quiz:[
+{q:"Good surface finish and better dimensional accuracy can be achieved in:",o:["Cold working","Hot working","Both","None"],a:0,e:"Cold working: دقة وسطح أحسن."},
+{q:"Hot working is plastic deformation carried out:",o:["Below the recrystallisation temperature","Above the recrystallisation temperature","At the boiling point of water","At room temperature"],a:1,e:"Hot = فوق recrystallization (~0.5 Tm)."},
+{q:"Which are cold working processes? (1) Forging (2) Bending (3) Squeezing (4) Pipe welding (5) Drawing",o:["1, 2, 3","2, 3, 5","2, 4, 5","1, 2, 3, 5"],a:1,e:"Bending و squeezing و drawing بتتعمل على البارد. Pipe welding مش تشكيل أصلًا."},
+{q:"Warm working is performed to eliminate drawbacks of:",o:["Cold working","Hot working","Both cold and hot working","None"],a:2,e:"حل وسط بين الاتنين."},
+{q:"The volume of metal that enters the rolling stand:",o:["Increases after rolling","Decreases after rolling","Remains the same","Is unpredictable"],a:2,e:"Volume constancy: يرفع ويطوّل بس الحجم ثابت."},
+{q:"Which characteristic of material is used in forging?",o:["Elasticity","Ductility","Plasticity","Brittleness"],a:2,e:"التشكيل كله على plasticity."},
+{q:"Connecting rods of IC engines are manufactured by:",o:["Extrusion","Drop forging","Rolling","Spinning"],a:1,e:"Drop forging (closed die)."},
+{q:"Thread rolling is restricted to:",o:["Ductile materials","Hard materials","Ferrous materials only","Ceramics"],a:0,e:"لازم المعدن يكون ductile."},
+{q:"In extrusion, which has friction at the die only?",o:["Direct extrusion","Indirect extrusion","Both","Neither"],a:1,e:"في indirect البيليت مش بيتزحلق على الـ container."},
+{q:"Copper wire is made by:",o:["Wire drawing","Deep drawing","Forging","Casting"],a:0,e:"بيتشد من فتحة أصغر."},
+{q:"An aluminium window frame (constant complex profile) is made by:",o:["Rolling","Extrusion","Spinning","Bending"],a:1,e:"قطاع ثابت طويل = بثق."},
+{q:"An oil-filter housing (seamless hollow can) is made by:",o:["Deep drawing","Shearing","Forging","Extrusion"],a:0,e:"Deep drawing من قرص صاج."},
+{q:"Shearing clearance is usually:",o:["0.5–1%","4–8%","20–30%","50%"],a:1,e:"4–8% من السُمك."},
+{q:"Springback is a limitation of:",o:["Bending","Casting","Welding","Turning"],a:0,e:"الصاج بيرجع شوية بعد الثني."},
+{q:"Which rolling mill uses small work rolls supported by larger backup rolls?",o:["Two-high","Three-high","Four-high","Ring rolling"],a:2,e:"Four-high: 2 work + 2 backup."},
+{q:"Hot working temperature starts at about:",o:["0.1 Tm","0.3 Tm","0.5 Tm","Tm"],a:2,e:"Warm من 0.3، Hot من 0.5 Tm."}
+]});
+/* ============ 5. TURNING ============ */
+L.push({id:"turning",n:"Lec 8-9",ar:"الخراطة والمخرطة",en:"Turning & Related Operations",
+idea:`في ${T("Turning")} <b>الشغلانة هي اللي بتلف</b> على ${T("lathe")} (المخرطة)، وقلم القطع ${T("single-point tool")} ثابت مش بيلف، بيتحرك بس بالتوازي مع المحور فيطلّع أسطح <b>أسطوانية ومخروطية</b>.`,
+secs:[
+{id:"class",h:"التشغيل وأقلام القطع",en:"Machining & Cutting Tools",body:`
+<p>${T("Machining")} = إزالة معدن على شكل ${T("chips")} (رايش). تقليدي ${T("Traditional")}: ${T("turning, drilling, milling, shaping, planing, boring, broaching")}. وفيه طرق بالحك ${T("abrasion")} (${T("grinding, honing, lapping")}) وطرق غير تقليدية ${T("Nontraditional")} (${T("EDM, ECM, LBM, WJM")}).</p>
+<h3>صفات قلم القطع الكويس ${T("Cutting tool characteristics")}</h3>
+<div class="kv"><div><h4>${T("Hardness")}</h4>أصلد من الشغلانة.</div><div><h4>${T("Hot hardness")}</h4>يحتفظ بصلادته في الحرارة العالية (مهم في السرعات العالية).</div><div><h4>${T("Toughness")}</h4>ما يتكسرش من الصدمات، خصوصًا في القطع المتقطع زي الـ milling.</div><div><h4>${T("Wear resistance")}</h4>عمر أطول قبل ما نغيّره.</div><div><h4>${T("Low friction")}</h4>تآكل أقل ورايش يمشي بسهولة.</div><div><h4>${T("Thermal conductivity")}</h4>يطلّع الحرارة بسرعة.</div></div>
+<h3>خامات أقلام القطع</h3>
+<p>1) ${T("Carbon steel")} (0.9–1.3% C): الأقدم والأرخص، بس للسرعات الواطية. 2) ${T("High Speed Steel (HSS)")}: صلب مضاف له ${T("W, Mo, Cr, V, Co")} علشان ${T("hot hardness")}، نوعين ${T("T (Tungsten)")} و ${T("M (Molybdenum)")}. 3) ${T("Cemented carbides")}: بتتعمل بـ ${T("powder metallurgy")} (${T("WC, TaC, TiC")} مع رابط ${T("cobalt")})، بتستحمل لحد <b>~1000°C</b> فتنفع للسرعات العالية، وبتيجي ${T("brazed tip")} أو ${T("inserts")}.</p>
+<h3>سوائل القطع ${T("Cutting fluids")}</h3>
+<p>وظيفتين: <b>تبريد</b> (تشيل الحرارة من حد القطع) و<b>تزييت</b> (تقلّل احتكاك الرايش مع وش القلم). النتيجة: سطح أنعم وعمر أطول للقلم. ومطلوب منها: تبريد كويس، تزييت كويس، ${T("low viscosity")} علشان تدخل في الأماكن الضيقة، نضافة، وتشيل الرايش.</p>`,
+exam:["Cutting tool must be <b>harder</b> than the workpiece and keep <b>hot hardness</b>.","Cemented carbides: produced by powder metallurgy, retain hardness up to about <b>1000°C</b>.","Cutting fluid functions: <b>remove heat</b> and <b>lubricate</b> the tool–chip contact."]},
+{id:"lathe",h:"المخرطة وأجزاؤها",en:"The Center Lathe",body:`
+<p>${T("Turning")}: تشغيل الأسطح الأسطوانية والمخروطية الخارجية. الـ ${T("lathe")} بتلف الشغلانة، والقطع بقلم <b>ما بيلفش</b>. القلم عنده <b>حركتين</b>: موازية للمحور (${T("feed")}) وعمودية عليه (${T("depth")}).</p>
+<p>أنواع المخارط: ${T("General purpose")} (${T("center, turret, vertical")})، ${T("High production")} (${T("semi-automatic, NC/CNC")})، و${T("Special purpose")}.</p>
+<p>مواصفات المخرطة ${T("Lathe specification")}: ${T("Swing")} (أكبر قطر يلف)، ${T("Distance between centers")} (أطول شغلانة)، ${T("Length of bed")}، و ${T("Power")}.</p>
+<p>لو الشغلانة طويلة بنسندها بـ ${T("tailstock")} أو ${T("steady rest")} / ${T("follower rest")}. وممكن نمسكها بـ ${T("chuck")} أو ${T("collet")} أو ${T("face plate")}.</p>
+<h3>المخرطة العادية ولا الـ CNC؟</h3>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>${T("Conventional")}</th><th>${T("CNC")}</th></tr></thead><tbody>
+<tr><td>التحكم</td><td>العامل بيلف الطارات بإيده</td><td>برنامج ${T("G-code & M-code")}</td></tr>
+<tr><td>التكرار</td><td>بيختلف من قطعة لقطعة</td><td>نفس القطعة كل مرة</td></tr>
+<tr><td>تغيير القلم</td><td>يدوي، ${T("tool post")} واحد</td><td>${T("Automatic turret")} 8–12 قلم</td></tr>
+<tr><td>الأنسب</td><td>قطعة واحدة، تصليح، تدريب</td><td>كميات، دقة، أشكال معقدة</td></tr></tbody></table></div>`,
+exam:["<b>Turning</b>: machining external cylindrical and conical surfaces on a lathe; work rotates, tool does not.","Lathe specified by: <b>swing</b>, <b>distance between centers</b>, length of bed, power.","The cutting tool used on a lathe is a <b>single-point</b> cutting tool; it has <b>two</b> types of motion."]},
+{id:"ops",h:"عمليات المخرطة",en:"Lathe Operations",body:`
+<div class="kv">
+<div><h4>${T("Cylindrical turning")}</h4>القلم ماشي <b>موازي</b> للمحور فالقطر يصغر.</div>
+<div><h4>${T("Facing")}</h4>القلم ماشي <b>عمودي</b> على المحور فيعمل وش مسطّح. القلم في الـ ${T("tool post")}.</div>
+<div><h4>${T("Taper turning")}</h4>سطح مخروطي.</div>
+<div><h4>${T("Grooving / Necking")}</h4>مجرى، القلم عمودي على المحور.</div>
+<div><h4>${T("Parting off")}</h4>قطع الشغلانة لنصين.</div>
+<div><h4>${T("Boring")}</h4>توسيع خرم من جوه = ${T("internal turning")}.</div>
+<div><h4>${T("Threading")}</h4>قلوظة خارجية أو داخلية، محتاجة ${T("lead screw")}.</div>
+<div><h4>${T("Drilling")}</h4>البنطة في الـ ${T("tailstock")} وبتتحرك على المحور.</div>
+<div><h4>${T("Forming")}</h4>قلم شكله زي الشكل المطلوب.</div></div>
+<h3>4 طرق لعمل المسلوب ${T("Taper turning methods")}</h3>
+<p>a) ${T("Swiveling the compound rest")}: للمسلوب <b>القصير</b> وبزاوية كبيرة، تغذية يدوية. b) ${T("Broad-nose tool")}: قلم عريض أعرض من المسلوب. c) ${T("Tailstock set-over")}: زاوية <b>لا تزيد عن 8°</b> والشغلانة بين ذنبتين. d) ${T("Taper-turning attachment")}: الأنسب للمسلوب <b>الطويل</b>.</p>
+<div class="tip">${T("tan α = (D − d) / 2L")} &nbsp;و&nbsp; ${T("Offset = (OL / TL) × (D − d) / 2")}</div>
+<h3>هندسة القلم وأنواع الرايش</h3>
+<p>${T("Rake angle (γ)")}: ميل وش القلم اللي الرايش بيمشي عليه بالنسبة لمستوى الإسناد. ${T("Clearance angle (α)")}: ميل الجنب بالنسبة للسطح المشغول، علشان ما يحكّش.</p>
+<div class="kv"><div><h4>${T("Continuous")}</h4>خامة ${T("ductile")}، سرعة عالية، تغذية وعمق صغيرين، حد حاد، احتكاك قليل.</div><div><h4>${T("Discontinuous")}</h4>خامة ${T("brittle")}، سرعة واطية، تغذية وعمق كبار، احتكاك عالي.</div><div><h4>${T("Continuous with BUE")}</h4>خامة ductile بسرعة واطية–متوسطة، حتت رايش بتلزق على القلم ${T("Built-up edge")} وتتكسر وتتكرر.</div><div><h4>${T("Serrated")}</h4>شكل سنان المنشار، خامات صعبة التشغيل بسرعات عالية.</div></div>`,
+exam:["Facing: tool moves <b>perpendicular</b> to the axis. Cylindrical turning: <b>parallel</b>.","<b>Boring</b> is the internal turning operation.","Tailstock set-over: taper angle not exceeding <b>8°</b>; taper attachment for long tapers.","<b>Rake angle</b>: inclination of rake face to reference plane. <b>Clearance angle</b>: inclination of flank to machined surface."]},
+{id:"calc",h:"الحسابات",en:"Machining Parameters",body:`
+<div class="exam" style="background:var(--card);color:var(--ink)"><ul>
+<li><b>V = π Dm N / 1000</b> &nbsp; (m/min), Dm = (D + d)/2</li>
+<li><b>N = 1000 V / (π Dm)</b> &nbsp; (rpm)</li>
+<li><b>t = (D − d) / 2</b> &nbsp; depth of cut (mm)</li>
+<li><b>np = (D − d) / (2 t₀)</b> &nbsp; number of passes</li>
+<li><b>Lc = L + A + O</b> &nbsp; (approach + over-run)</li>
+<li><b>Tm = Lc · np / (N · f)</b> &nbsp; (min)</li></ul></div>
+<p>${T("Feed (f)")}: المسافة اللي القلم بيمشيها في <b>اللفة الواحدة</b> (mm/rev). ${T("Depth of cut (t)")}: بيتقاس عمودي على محور الشغلانة.</p>
+<div class="tip"><b>مثال 1 من المحاضرة:</b> قطر 120 → 116 mm، طول 100، V = 100 m/min، f = 0.2. الـ t = (120−116)/2 = 2 mm، np = 1، Dm = 118، N = 100×1000/(π×118) = 269.9 rpm، Lc = 100+10+10 = 120، Tm = 120/(269.9×0.2) = <b>2.22 min</b>. (في الشريحة مكتوب 112 بالغلط في سطر الـ t، والصح 116.) جرّب الحاسبة في المعمل.</div>`,
+exam:["Cutting speed <b>V = π D N / 1000</b> (m/min).","Depth of cut <b>t = (D − d)/2</b>.","Machining time <b>Tm = Lc · np / (N · f)</b>."]}
+],
+lab:"turning",
+quiz:[
+{q:"To produce a cylindrical surface on a lathe, the tool must:",o:["Move perpendicular to the axis","Move parallel to the axis of rotation","Move along the circumference","Be stationary"],a:1,e:"موازي للمحور = cylindrical turning."},
+{q:"To produce a flat surface (facing), the tool must:",o:["Move perpendicular to the axis of rotation","Move parallel to the axis","Move vertically","Be stationary"],a:0,e:"Facing = عمودي على المحور."},
+{q:"A lathe machine produces:",o:["Spherical surfaces only","Cylindrical surfaces","Flat surfaces","Both cylindrical and flat surfaces"],a:3,e:"Turning بيعمل أسطواني، و facing بيعمل مسطح."},
+{q:"In drilling on a lathe, the drill is held in the:",o:["Tool post","Headstock","Tailstock","Carriage"],a:2,e:"البنطة في الـ tailstock."},
+{q:"In facing on a lathe, the tool is held in the:",o:["Tool post","Headstock","Tailstock","Chuck"],a:0,e:"القلم دايمًا في الـ tool post."},
+{q:"During drilling on a lathe, the tool moves ______ the axis of the workpiece.",o:["Perpendicular to","Along","Inclined to","Around"],a:1,e:"البنطة داخلة على المحور نفسه."},
+{q:"During grooving on a lathe, the tool moves ______ the axis.",o:["Perpendicular to","Parallel to","Along","None"],a:0,e:"المجرى بيتعمل بحركة عمودية."},
+{q:"In a lathe, the tool has:",o:["One type of motion","Two types of motion","Three types of motion","No motion"],a:1,e:"طولي (feed) وعرضي (depth)."},
+{q:"Which is NOT a part of a lathe?",o:["Bed","Carriage","Column","Lead screw"],a:2,e:"الـ Column في الفريزة والمثقاب، مش المخرطة."},
+{q:"The long threaded shaft on the lathe used for threading is the:",o:["Spindle","Lead screw","Cross slide","Tool post"],a:1,e:"Lead screw بيدّي حركة متزامنة للقلوظة."},
+{q:"The cutting tool used on a lathe is a:",o:["Multi-point cutting tool","Single-point cutting tool","Abrasive wheel","Twist drill"],a:1,e:"Single-point."},
+{q:"Which operation is called internal turning?",o:["Milling","Shaping","Tapping","Boring"],a:3,e:"Boring = توسيع من جوه."},
+{q:"The depth of cut for a job (D1 outer, D2 machined) is:",o:["D1 + D2","(D1 + D2)/2","(D1 × D2)/2","(D1 − D2)/2"],a:3,e:"t = (D − d)/2."},
+{q:"Tailstock set-over is used when taper angle does not exceed:",o:["2°","8°","30°","45°"],a:1,e:"حد 8°."},
+{q:"The best taper-turning method for long tapers is:",o:["Swivelling compound rest","Broad-nose tool","Taper-turning attachment","Facing"],a:2,e:"Attachment للمسلوب الطويل. Compound rest للقصير."},
+{q:"Discontinuous chips form with:",o:["Ductile materials and high speed","Brittle materials and low speed","Sharp tools and low friction","Aluminium at high speed"],a:1,e:"Brittle + low speed + large feed."},
+{q:"A rod is turned at V = 100 m/min with Dm = 118 mm. N ≈ ?",o:["118 rpm","270 rpm","850 rpm","1000 rpm"],a:1,e:"N = 1000×100/(π×118) ≈ 269.9 rpm."},
+{q:"Cemented carbides retain hardness up to about:",o:["200°C","500°C","1000°C","3000°C"],a:2,e:"~1000°C علشان كده سرعات عالية."}
+]});
+
+/* ============ 6. MILLING ============ */
+L.push({id:"milling",n:"Lec 10",ar:"التفريز",en:"Milling & Related Operations",
+idea:`في ${T("Milling")} العكس من الخراطة: <b>السكينة هي اللي بتلف</b> ${T("cutter rotates")} والشغلانة بتتغذى عليها. السكينة ${T("multi-point")} وكل سنة بتقطع شوية وتبرد = ${T("interrupted cut")}.`,
+secs:[
+{id:"mach",h:"المكنة: أفقي ولا رأسي؟",en:"Horizontal vs Vertical",body:`
+<p>${T("Horizontal milling machine")}: السكينة على ${T("arbor")} أفقي. الحركات: ${T("knee")} (رأسي، بيظبط العمق)، ${T("saddle")} (عرضي)، ${T("table")} (طولي). ${T("Vertical milling machine")}: ${T("spindle")} رأسي، وفيه ${T("quill")} بينزّل السكينة.</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>${T("Horizontal")}</th><th>${T("Vertical")}</th></tr></thead><tbody>
+<tr><td>السكاكين</td><td>على الـ arbor: ${T("slab, side, form, gang")}</td><td>بـ shank: ${T("end mill, face mill, T-slot")}</td></tr>
+<tr><td>أحسن في</td><td>${T("Slab, form, straddle, gang")}</td><td>${T("Surfacing, drilling, T-slots, pockets")}</td></tr>
+<tr><td>السطح</td><td>غالبًا موازي للمحور (${T("peripheral")})</td><td>غالبًا عمودي (${T("face milling")})</td></tr>
+<tr><td>رؤية القطع</td><td>مستخبية ورا الـ arbor</td><td>واضحة</td></tr></tbody></table></div>
+<p>تركيب السكينة على الـ arbor: ${T("tapered shank")} و ${T("draw bar")} يربطه، ${T("spacers")} تحدد المكان، ${T("key")} يمنع الزحلقة، وخلي السكينة <b>قريبة من العمود</b> واربط الصامولة بعد تركيب ${T("arbor support")}.</p>`,
+exam:["In turning the <b>work</b> rotates; in milling the <b>cutter</b> rotates.","Horizontal: slab, form, straddle, gang. Vertical: surfacing, drilling, T-slots.","Milling uses a <b>multi-point</b> cutter; each tooth gives an <b>interrupted cut</b>."]},
+{id:"ops",h:"عمليات التفريز",en:"Milling Operations",body:`
+<div class="kv">
+<div><h4>${T("Plain (slab)")}</h4>سطح مسطح <b>موازي</b> لمحور السكينة.</div>
+<div><h4>${T("Face")}</h4>سطح مسطح <b>عمودي</b> على محور السكينة.</div>
+<div><h4>${T("Angular")}</h4>سطح <b>مايل</b>: ${T("chamfers, dovetails")}.</div>
+<div><h4>${T("Form")}</h4>شكل منتظم أو غير منتظم، المثال الكلاسيكي <b>سنة الترس</b> ${T("gear tooth")}.</div>
+<div><h4>${T("Gang")}</h4><b>كذا سكينة مختلفة</b> على نفس الـ arbor كل واحدة بتعمل شغلانة.</div>
+<div><h4>${T("Straddle")}</h4>سكينتين جانبيتين بيشتغلوا على الجنبين في نفس الوقت.</div></div>
+<h3>${T("Up milling")} و ${T("Down milling")}</h3>
+<p>شغّل المحاكاة في المعمل وشوف الفرق في سُمك الرايشة.</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>${T("Up (conventional)")}</th><th>${T("Down (climb)")}</th></tr></thead><tbody>
+<tr><td>اتجاه اللف</td><td><b>عكس</b> التغذية</td><td><b>مع</b> التغذية</td></tr>
+<tr><td>الرايشة</td><td>تبدأ <b>رفيعة</b> وتتخن</td><td>تبدأ <b>تخينة</b> وترفع</td></tr>
+<tr><td>طول الرايشة</td><td>أطول</td><td>أقصر</td></tr>
+<tr><td>عمر السكينة</td><td>أقصر</td><td>أطول</td></tr>
+<tr><td>قوة الربط</td><td>محتاج أكتر</td><td>محتاج أقل</td></tr></tbody></table></div>
+<p>${T("Climb milling")} أرحم على السكاكين بس محتاج مكنة جاسئة أو ${T("backlash eliminator")}.</p>`,
+exam:["<b>Up milling</b>: cutter rotation opposite to feed; chip starts thin and gets thicker.","<b>Down (climb) milling</b>: rotation in direction of feed; chip starts thick, longer tool life, less clamping.","<b>Gang milling</b>: several cutters on the same arbor; <b>form milling</b>: e.g. gear teeth."]},
+{id:"calc",h:"الحسابات",en:"Machining Time & MRR",body:`
+<div class="exam" style="background:var(--card);color:var(--ink)"><ul>
+<li><b>v = π D N / 1000</b> (m/min), D = cutter diameter</li>
+<li><b>fm = fz · z · N</b> (mm/min), z = number of teeth</li>
+<li><b>MRR = B · a · fm</b> (mm³/min)</li>
+<li><b>L = La + Ls + Ld + Lo</b></li>
+<li><b>T = (L / fm) · i</b>, i = (Bt/B)·(At/a)</li>
+<li>Plain: <b>La = √(a(D − a))</b> · Face (D &gt; B): <b>La = 0.5[D − √(D² − B²)]</b></li></ul></div>
+<div class="tip"><b>مثال 3 (عدة مشاوير):</b> قطعة 200 × 120 وعايزين نشيل 9 mm، والمشوار الواحد B = 60 و a = 3. يبقى i = (120/60) × (9/3) = <b>6</b>. الـ N = 1000×25/(π×80) = 99.5، fm = 0.05×10×99.5 = 49.7، La = √(3×77) = 15.2، L = 225.2، T = 225.2/49.7 × 6 ≈ <b>27.2 min</b>.</div>`,
+exam:["<b>fm = fz · z · N</b>, <b>MRR = B · a · fm</b>, <b>T = (L / fm) · i</b>.","Approach (plain milling): <b>La = √(a(D − a))</b>."]}
+],
+lab:"milling",
+quiz:[
+{q:"Surfacing is done more effectively on a ______ machine.",o:["Horizontal","Vertical"],a:1,e:"Face milling على الرأسي."},
+{q:"Form cutting is done more effectively on a ______ machine.",o:["Horizontal","Vertical"],a:0,e:"Form cutters بتتركب على الـ arbor."},
+{q:"Slab milling is done more effectively on a ______ machine.",o:["Horizontal","Vertical"],a:0,e:"Slab = peripheral على الأفقي."},
+{q:"Drilling is done more effectively on a ______ milling machine.",o:["Horizontal","Vertical"],a:1,e:"الرأسي زي المثقاب."},
+{q:"Straddle milling is done more effectively on a ______ machine.",o:["Horizontal","Vertical"],a:0,e:"سكينتين على الـ arbor."},
+{q:"Cutting T-slots is done more effectively on a ______ machine.",o:["Horizontal","Vertical"],a:1,e:"T-slot cutter بـ shank."},
+{q:"A milling machine removes metal with a single-point cutter.",o:["True","False"],a:1,e:"غلط: multi-point."},
+{q:"Which is superior in accuracy and surface finish?",o:["Lathe","Drill","Shaper","Milling"],a:3,e:"حسب المحاضرة: milling."},
+{q:"In up (conventional) milling, the chip:",o:["Starts thick and ends thin","Starts thin and gets thicker","Has constant thickness","Is not formed"],a:1,e:"Up = رفيعة → تخينة."},
+{q:"Down (climb) milling gives:",o:["Shorter tool life","Longer tool life and less clamping force","Longer chips","Rotation opposite to feed"],a:1,e:"Climb: أطول عمر، ربط أقل."},
+{q:"Several different cutters on the same arbor at once is:",o:["Face milling","Gang milling","Angular milling","Plain milling"],a:1,e:"Gang."},
+{q:"Cutting a gear tooth is a classic example of:",o:["Form milling","Face milling","Slab milling","Up milling"],a:0,e:"Form milling."},
+{q:"z = 10, fz = 0.06 mm, N = 120 rpm. fm = ?",o:["7.2 mm/min","72 mm/min","720 mm/min","12 mm/min"],a:1,e:"fm = 0.06×10×120 = 72."},
+{q:"B = 50 mm, a = 2 mm, fm = 90 mm/min. MRR = ?",o:["900","4500","9000","180"],a:2,e:"MRR = 50×2×90 = 9000 mm³/min."},
+{q:"D = 100 mm, N = 160 rpm. Cutting speed ≈ ?",o:["16 m/min","50.3 m/min","160 m/min","503 m/min"],a:1,e:"π×100×160/1000 = 50.3."},
+{q:"Plain cutter D = 50 mm, a = 2 mm. La = ?",o:["4.9 mm","9.8 mm","48 mm","25 mm"],a:1,e:"√(2×48) = 9.8."}
+]});
+
+/* ============ 7. DRILLING ============ */
+L.push({id:"drilling",n:"Lec 12",ar:"الثقب والمثقاب",en:"Drilling Machines & Operations",
+idea:`${T("Drilling")} = عمل خرم (نافذ ${T("through")} أو مش نافذ ${T("blind")}) بأداة <b>بتلف</b> وبتتغذى <b>على محورها</b>، والشغلانة <b>ثابتة</b> متربوطة على الترابيزة.`,
+secs:[
+{id:"drill",h:"البنطة الحلزونية",en:"The Twist Drill",body:`
+<p>شوف الرسمة التفاعلية في المعمل واضغط على كل جزء. أهم الأرقام: ${T("point angle")} = <b>118°</b> (حوالي 120°)، ${T("helix angle")} عادة <b>20°–35°</b>. البنطة أداة ${T("multi-point")} (ليها حدّين ${T("lips")}). والـ ${T("chisel edge")} في النص مش بيقطع، بيزق ويكشط.</p>
+<div class="kv"><div><h4>عدد الـ flutes</h4>1 و 2 flute: بيبدأوا خرم (2 هي البنطة العادية). 3 و 4 flute = ${T("core drill")}: بيوسّعوا ويشطّبوا خرم موجود بس.</div>
+<div><h4>الخامة</h4>${T("HSS")} الأشهر، ${T("cemented carbide")} للشغل الصعب.</div>
+<div><h4>الـ helix</h4>كبير 45–60° للخروم العميقة في المعادن الطرية. صغير للمعادن الأصلد. صفر للإنتاج العالي والصلد.</div>
+<div><h4>الـ shank</h4>${T("Straight shank")}: بنط صغيرة في ${T("drill chuck")}. ${T("Taper shank")}: كبيرة، في الـ spindle مباشرة أو بـ ${T("sleeve / socket")}.</div></div>
+<p>${T("Center drill")}: خرم صغير بمخروط 60° علشان البنطة ما تزوغش أو علشان ذنبة المخرطة.</p>`,
+exam:["<b>Drilling</b>: creates or enlarges a hole by feeding a rotating tool along its axis into a stationary workpiece.","Standard point angle ≈ <b>118°</b>; <b>flutes</b> carry chips out and fluid in.","A twist drill is a <b>multi-point</b> cutting tool; most drills are made of <b>HSS</b>."]},
+{id:"mach",h:"أنواع المثاقيب",en:"Types of Drilling Machines",body:`
+<div class="kv">
+<div><h4>${T("Bench")}</h4>صغير على ترابيزة، خروم صغيرة.</div>
+<div><h4>${T("Sensitive")}</h4>خفيف وسريع، العامل بيغذّي بإيده ويحس بالقطع.</div>
+<div><h4>${T("Upright (pillar)")}</h4>عمود واقف على الأرض، ترابيزة بتتظبط، شغل متوسط.</div>
+<div><h4>${T("Radial")}</h4><b>دراع بيلف</b> ورأس بتتزحلق: <b>الأداة بتروح للشغلانة</b>. للقطع الكبيرة التقيلة. الأكبر والأكثر تنوعًا.</div>
+<div><h4>${T("Turret")}</h4>برج فيه كذا أداة: ثقب، ${T("reaming")}، ${T("tapping")} بسرعة.</div>
+<div><h4>${T("Multiple spindle")}</h4>كذا spindle بيعملوا كذا خرم مرة واحدة: إنتاج كمي.</div></div>
+<p>أجزاء الـ ${T("upright")}: ${T("base")}، ${T("column")} (بيشيل الرأس والترابيزة)، ${T("table")}، ${T("head")}، ${T("spindle")}، ${T("chuck")}، ${T("hand feed lever")}، ${T("motor")}.</p>`,
+exam:["Radial drilling machine: arm swings, head slides; large heavy workpieces stay stationary.","In an upright drilling machine the head is supported by the <b>column</b>."]},
+{id:"ops",h:"العمليات العشرة",en:"Ten Operations",body:`
+<p>اضغط على كل عملية في المعمل علشان تشوف شكل الخرم بعدها. أهم 5 للامتحان:</p>
+<div class="kv"><div><h4>${T("Reaming")}</h4>تشطيب خرم متثقب: مقاس دقيق ونعومة. بيشيل كمية صغيرة جدًا.</div><div><h4>${T("Boring")}</h4>توسيع بقلم واحد وتصليح استقامة ومكان الخرم.</div><div><h4>${T("Counterboring")}</h4>تجويف <b>قاعه مسطح</b> لراس مسمار ${T("socket-head")}.</div><div><h4>${T("Countersinking")}</h4>بُق <b>مخروطي</b> (82–90°) لمسمار راسه مسطحة.</div><div><h4>${T("Tapping")}</h4>قلوظة <b>داخلية</b> بأداة اسمها ${T("tap")}.</div></div>
+<p>وكمان: ${T("Spot facing")} (قاعدة مسطحة على سطح خشن)، ${T("Trepanning")} (يقطع حلقة ويطلّع قرص كامل)، ${T("Grinding")}، ${T("Center drilling")}. لكن ${T("Grooving")} <b>مش</b> بيتعمل على المثقاب.</p>`,
+exam:["<b>Reaming</b>: finishes a drilled hole to accurate size and smooth surface.","<b>Tapping</b>: cuts internal threads using a tap.","<b>Counterboring</b>: flat-bottomed recess; <b>Countersinking</b>: cone-shaped hole entrance."]},
+{id:"calc",h:"الحسابات",en:"Speeds & Time",body:`
+<div class="exam" style="background:var(--card);color:var(--ink)"><ul>
+<li><b>V = π D N / 1000</b> &nbsp; · &nbsp; <b>N = 1000 V / (π D)</b></li>
+<li>Depth of cut = <b>D / 2</b>; each lip takes f/2</li>
+<li><b>L = depth + 0.4 D + over travel</b> &nbsp; or &nbsp; approach <b>A = (D/2) / tan(θ/2)</b></li>
+<li><b>T = L / (f · N)</b></li>
+<li><b>MRR = (π D² / 4) · f · N</b></li></ul></div>
+<div class="tip">فكّرها: لو كبّرت القطر 3 مرات بنفس V و f، الـ N يقل 3 مرات بس المساحة تكبر 9 مرات، فالـ MRR يزيد <b>3 مرات</b>.</div>`,
+exam:["Depth of cut in drilling = <b>D/2</b> (not D).","<b>T = L / (f·N)</b>, <b>MRR = (πD²/4)·f·N</b>."]}
+],
+lab:"drilling",
+quiz:[
+{q:"In a drilling machine:",o:["Drill fixed, work rotates","Drill rotates, work fixed","Both rotate","Both fixed"],a:1,e:"البنطة بتلف والشغلانة ثابتة."},
+{q:"Most common drill material:",o:["Plain carbon steel","Cast iron","High-speed steel","Brass"],a:2,e:"HSS."},
+{q:"A twist drill is a ______ cutting tool.",o:["Single-point","Non-metallic","Abrasive","Multi-point"],a:3,e:"ليها حدين = multi-point."},
+{q:"The linear motion of the drill into the workpiece is called:",o:["Cutting speed","Feed","Approach","Over travel"],a:1,e:"Feed."},
+{q:"A 10 mm drill at 318 rpm has a cutting speed of about:",o:["3 m/min","31.8 m/min","10 m/min","100 m/min"],a:2,e:"π×10×318/1000 ≈ 10 m/min."},
+{q:"In an upright drilling machine, the drill head is supported by the:",o:["Base","Chuck","Table","Column"],a:3,e:"Column."},
+{q:"The tool used to cut internal threads is a:",o:["Tap","Reamer","Counterbore","Trepanning cutter"],a:0,e:"Tap."},
+{q:"Which operation can NOT be done on a drilling machine?",o:["Grooving","Tapping","Boring","Trepanning"],a:0,e:"Grooving عملية مخرطة."},
+{q:"Which drilling machine is the largest and most versatile?",o:["Bench","Radial","Sensitive","Pillar"],a:1,e:"Radial."},
+{q:"Which operation finishes a drilled hole to accurate size and smooth surface?",o:["Spot facing","Drilling","Trepanning","Reaming"],a:3,e:"Reaming."},
+{q:"The standard point angle of a twist drill is about:",o:["60°","90°","118°","150°"],a:2,e:"118°."},
+{q:"The helical grooves that carry chips out are called:",o:["Lands","Flutes","Lips","Tangs"],a:1,e:"Flutes."},
+{q:"Enlarging a hole's mouth to a flat-bottomed recess for a bolt head is:",o:["Countersinking","Counterboring","Reaming","Tapping"],a:1,e:"Counterboring = قاع مسطح."},
+{q:"TRUE or FALSE: The depth of cut in drilling equals the full drill diameter D.",o:["True","False"],a:1,e:"غلط، = D/2."},
+{q:"TRUE or FALSE: On a radial drilling machine, a large workpiece can stay put while the drill head moves.",o:["True","False"],a:0,e:"صح، الأداة بتروح للشغلانة."},
+{q:"Countersinking makes:",o:["Internal threads","A cone-shaped hole entrance","A flat seat on a casting","A free disc"],a:1,e:"بُق مخروطي لمسمار راسه مسطحة."},
+{q:"D = 20 mm, V = 25 m/min, f = 0.25. MRR ≈ ?",o:["3,125 mm³/min","31,250 mm³/min","93,750 mm³/min","312,500 mm³/min"],a:1,e:"N=397.9، MRR=(π×400/4)×0.25×397.9 ≈ 31,250."}
+]});
+
+/* ============ 8. SHAPER ============ */
+L.push({id:"shaper",n:"Shaper",ar:"المقشطة والمسحاج",en:"Shaping, Planing & Slotting",
+idea:`الاتنين بيعملوا <b>أسطح مسطحة</b> بقلم ${T("single-point")} رايح جاي. في الـ ${T("Shaper")} <b>القلم بيتحرك</b> والشغلانة ثابتة. في الـ ${T("Planer")} <b>الترابيزة بالشغلانة بتتحرك</b> والقلم ثابت.`,
+secs:[
+{id:"shaper",h:"المقشطة",en:"The Shaper",body:`
+<p>${T("Shaper")}: مكنة ${T("reciprocating")} (رايح جاي) للأسطح المسطحة: أفقية ورأسية ومايلة، والمجاري و ${T("keyways")}، والأسطح المنحنية ${T("contours")}. مناسبة للقطعة الواحدة والكميات الصغيرة وورش الصيانة.</p>
+<div class="kv"><div><h4>${T("Ram")}</h4>بيشيل الـ ${T("tool head")} ويتحرك رايح جاي.</div><div><h4>${T("Tool head")}</h4>بيمسك القلم وبيظبط العمق.</div><div><h4>${T("Table + vise")}</h4>بيمسكوا الشغلانة. الترابيزة فيها ${T("T-slots")}.</div><div><h4>${T("Column & base")}</h4>بيسندوا المكنة.</div></div>
+<p><b>القطع في المشوار الأمامي بس</b> ${T("forward stroke")}، والرجوع ${T("return stroke")} <b>فاضي</b> ${T("idle")}. وبعد كل دورة الشغلانة بتتغذى <b>جنب</b> (عمودي على حركة القلم).</p>
+<h3>${T("Quick Return Mechanism")}</h3>
+<p>الموتور بيلف ${T("crank")} بسرعة ثابتة، و ${T("slotted lever")} بيتأرجح ويحرك الـ ram. القوس الطويل = مشوار قطع بطيء، القوس القصير = رجوع سريع. ليه؟ علشان الرجوع مش بيقطع، فنقلّل الوقت الضايع. النسبة في المحاضرة حوالي <b>1.9 : 1</b>. جرّبها في المعمل.</p>
+<h3>تجهيز المقشطة ${T("Setting up")}</h3>
+<p>اربط الشغلانة في الـ vise، ارفع الترابيزة لحد ما يبقى بين القلم والشغلانة <b>25–30 mm</b>، اظبط طول المشوار يكون <b>أطول من الشغلانة بحوالي 20 mm</b>: ${T("approach")} = <b>10 mm</b> و ${T("over-run")} = <b>5 mm</b>. العمق من ${T("tool-head feed screw")}، والتغذية ≈ <b>نص عرض حد القطع</b>.</p>`,
+exam:["Shaper: <b>tool reciprocates</b>, job fixed; cutting only in the <b>forward stroke</b>.","<b>Quick return mechanism</b>: makes the return (idle) stroke faster than the cutting stroke.","Stroke ≈ 20 mm longer than work; approach 10 mm, over-run 5 mm."]},
+{id:"planer",h:"المسحاج والـ Slotter",en:"Planer & Slotter",body:`
+<p>${T("Planer")}: للقطع <b>الكبيرة والتقيلة</b>. الترابيزة بتمشي <b>1–15 m</b>، والقلم ثابت، وقوة القطع على الترابيزة، ومحتاج مساحة أكبر.</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>${T("Shaper")}</th><th>${T("Planer")}</th></tr></thead><tbody>
+<tr><td>Duty</td><td>Light</td><td>Heavy</td></tr><tr><td>اللي بيتحرك</td><td>القلم</td><td>الترابيزة (الشغلانة)</td></tr><tr><td>قوة القطع على</td><td>القلم</td><td>الترابيزة</td></tr><tr><td>مساحة الشغل</td><td>صغيرة</td><td>كبيرة</td></tr><tr><td>التكلفة</td><td>رخيصة</td><td>غالية</td></tr></tbody></table></div>
+<p>الحركات: في الـ ${T("shaping")} القلم = سرعة القطع والشغلانة = التغذية. في الـ ${T("planing")} الشغلانة = سرعة القطع والقلم = التغذية.</p>
+<p>${T("Slotter")} = ${T("vertical shaper")}: الـ ram طالع نازل، والقطع في المشوار <b>النازل</b>. للخروم العمياء والـ ${T("keyways")} الداخلية وسنان التروس.</p>
+<p>مميزات المقشطة: تجهيز سهل، أدوات رخيصة، سعر أقل. عيوبها: بطيئة (مشاوير كتير)، سرعة واطية بسبب القصور الذاتي، مش لخطوط الإنتاج.</p>`,
+exam:["Planer: <b>work (table) reciprocates</b> under a fixed tool; for large heavy work; table travel 1–15 m.","Slotter (vertical shaper): ram moves up and down; cuts in the downward stroke; keyways, blind holes."]}
+],
+lab:"shaper",
+quiz:[
+{q:"A shaper is mostly suitable for light duty operations.",o:["True","False"],a:0,e:"صح، Light duty."},
+{q:"In a planer the tool reciprocates and the table stays still.",o:["True","False"],a:1,e:"غلط، العكس: الترابيزة بتتحرك."},
+{q:"The return stroke of the ram removes metal.",o:["True","False"],a:1,e:"غلط، الرجوع idle."},
+{q:"The stroke length should be about 20 mm shorter than the work.",o:["True","False"],a:1,e:"غلط، أطول بـ 20 mm."},
+{q:"Slotters are used for internal machining of blind holes and keyways.",o:["True","False"],a:0,e:"صح."},
+{q:"The top and sides of a shaper table usually have:",o:["L-type slots","T-type slots","I-type slots","No slots"],a:1,e:"T-slots."},
+{q:"In crank and slotted link, return time is ___ forward time.",o:["Less than","More than","Equal to"],a:0,e:"Quick return = رجوع أسرع."},
+{q:"Cutting in shaping takes place in the:",o:["Forward stroke","Backward stroke","Both"],a:0,e:"Forward بس."},
+{q:"Which part carries the tool head?",o:["Cross rail","Column","Ram","Table"],a:2,e:"Ram."},
+{q:"Which part holds and supports the workpiece?",o:["Base","Column","Cross rail","Table"],a:3,e:"Table."},
+{q:"Which machine is used for larger jobs?",o:["Shaper","Planer"],a:1,e:"Planer."},
+{q:"Which can be done on a shaper?",o:["Gear cutting","Keyways","Contours","All of them"],a:3,e:"كلهم."},
+{q:"After each cycle the job is fed ___ to the tool movement.",o:["Parallel","Perpendicular"],a:1,e:"Perpendicular."},
+{q:"The approach and over-run on a shaper are:",o:["5 mm and 10 mm","10 mm and 5 mm","20 mm and 20 mm","1 m and 15 m"],a:1,e:"Approach 10، over-run 5."},
+{q:"A job holding device in a shaper is the:",o:["Cross rail","Column","Ram","Vise"],a:3,e:"Vise (المنجلة)."},
+{q:"A planer table travels about:",o:["1–15 m","10–30 mm","100–200 m","0.1–1 m"],a:0,e:"1–15 m."}
+]});
+/* Tips & tricks + summary per lecture */
+const X={
+intro:{tips:[
+`فرّق بين <b>Processing</b> (يغيّر في القطعة) و <b>Assembly</b> (يجمع قطع). لو السؤال فيه "join" يبقى Assembly.`,
+`الـ 4 Shaping processes احفظهم بحالة الخامة: <b>S</b>olidification = سايل، <b>P</b>articulate = بودرة، <b>D</b>eformation = جامد ductile، <b>M</b>aterial removal = جامد وبنشيل منه. جملة تساعدك: "<b>S</b>alma <b>P</b>lays <b>D</b>rums <b>M</b>orning".`,
+`أرقام الكربون: <b>0.2</b> و <b>0.8</b> و <b>1.2</b> و <b>2</b>. تحت 0.2 low، لحد 0.8 medium، لحد 1.2 high، وفوق 2 cast iron.`,
+`فخ مشهور: <b>Stiffness</b> = مقاومة التشكل <b>المرن</b>، و <b>Yield strength</b> = مقاومة التشكل <b>اللدن</b>. ما تلخبطش بينهم.`,
+`Ductile عكس Brittle. لو السؤال قال "glass, ceramics, high carbon steel" يبقى Brittle.`,
+`Hardness = خدش (Rockwell, Brinell). Toughness = طاقة (Charpy). كلمة <b>energy</b> في السؤال = Toughness.`],
+sum:["Manufacturing = تحويل الخامة لمنتج قيمته أعلى (shape, properties, combining).","نوعين عمليات: Processing (Shaping, Property-enhancing, Surface) و Assembly.","Shaping: Solidification، Particulate، Deformation، Material removal.","الخامات: Metals، Ceramics، Polymers، Composites.","Steel: Low <0.2%، Medium 0.2–0.8%، High 0.8–1.2%. Cast iron 2–4%.","الخواص الميكانيكية: Strength، Hardness، Ductility، Toughness، Elasticity، Plasticity، Stiffness."]},
+casting:{tips:[
+`أول سؤال تسأله لنفسك: القالب <b>بيتكسر</b> (Expendable: sand, investment, lost foam) ولا <b>بيتعاد</b> (Permanent: die, centrifugal)؟`,
+`<b>C</b>ope فوق و<b>D</b>rag تحت: افتكر C قبل D في الأبجدية، والفوق قبل التحت.`,
+`Die casting = <b>ضغط عالي</b>. Permanent mold = <b>جاذبية</b>. لو السؤال قال "forced under high pressure" يبقى die casting.`,
+`Hot chamber = <b>H</b>ot مع Zn (معادن واطية، الفرن جوه). Cold chamber = Al و Mg (الفرن <b>منفصل</b>).`,
+`أي سؤال فيه <b>pipes</b> أو مواسير طويلة = Centrifugal، ومن غير core.`,
+`Misrun = ما ملاش. Cold shut = ملا بس ما التحمش. ركّز على الفرق ده لأنه بيتسأل كتير.`],
+sum:["Casting: Melt → Pour → Freeze.","Sand casting: أشهر طريقة، كل المعادن وكل المقاسات، بس سطح خشن ودقة أقل.","أجزاء القالب: Cope، Drag، Sprue، Runner، Riser، Core، Pattern.","Investment: شمع → سيراميك → يسيّح الشمع → صب. دقيق ومعقد.","Die casting: ضغط عالي، إنتاج عالي، قالب غالي. Hot chamber (Zn) و Cold chamber (Al, Mg).","Centrifugal: مواسير. العيوب: Misrun، Cold shut، Sand blow، Pin holes، Shrinkage، Penetration، Mold shift."]},
+welding:{tips:[
+`الحد الفاصل <b>450°C</b>: تحته Soldering، فوقه Brazing. وفي الاتنين المعدن الأساسي <b>مش بيسيح</b>.`,
+`<b>MIG</b> = <b>M</b>etal (السلك بيسيح، consumable). <b>TIG</b> = <b>T</b>ungsten (مش بيسيح، non-consumable).`,
+`أرقام الحرارة: Arc ≈ <b>3800</b>، Oxyacetylene ≈ <b>3200</b>، Thermit ≈ <b>3000</b>، Tungsten بيسيح عند 3410.`,
+`كلمة <b>chemical reaction</b> أو <b>railway rails</b> = Thermit. كلمة <b>slag</b> أو <b>chipping hammer</b> = SMAW.`,
+`Friction welding = <b>solid-state</b> (مفيش انصهار) وبيربط معادن <b>مختلفة</b>.`,
+`Spot welding = صاج رفيع + lap joint + عربيات.`],
+sum:["Fusion welding (بيدوّب) و Solid-state (حرارة وضغط من غير انصهار).","SMAW: إلكترود متغطي flux بيسيح، slag بيحمي، 100–1000 A و 40–80 V.","MIG/GMAW: سلك consumable + Argon. TIG/GTAW: تنجستن non-consumable.","Oxyacetylene ~3200°C: Neutral، Carburizing (Al)، Oxidizing (brass).","Thermit: Al + Fe₃O₄، للقضبان. Resistance/Spot: مقاومة كهربية + ضغط.","Brazing >450°C، Soldering ≤450°C، المعدن الأساسي مش بيسيح."]},
+forming:{tips:[
+`التشكيل كله في المنطقة <b>Plastic</b> بعد الـ Yield. لو السؤال سأل "which characteristic is used in forging" يبقى <b>plasticity</b>.`,
+`Cold = <b>دقة وسطح ناعم</b>. Hot = <b>تغيير شكل كبير بقوة أقل</b>. Warm = حل وسط بين الاتنين.`,
+`أرقام: Warm <b>0.3 Tm</b>، Hot <b>0.5 Tm</b>، Shearing clearance <b>4–8%</b>.`,
+`في الدرفلة <b>الحجم ثابت</b>: لو التخانة قلت للنص، الطول يزيد الضعف.`,
+`Extrusion = <b>تزق</b> (push). Drawing = <b>تشد</b> (pull). ده الفرق الأساسي.`,
+`اعرف المنتج = العملية: سلك → Drawing، شباك ألومنيوم → Extrusion، قضيب سكة → Rolling، crankshaft → Forging، علبة فلتر → Deep drawing، مزراب → Bending.`],
+sum:["Forming = plastic deformation بقوة أعلى من yield strength.","الخامة المثالية: low yield + high ductility.","Cold / Warm (0.3 Tm) / Hot (0.5 Tm).","Bulk: Rolling، Forging (open/closed)، Extrusion (direct/indirect)، Drawing.","Sheet: Shearing (4–8%)، Bending (springback)، Deep drawing (wrinkling, tearing, earing)، Spinning.","شروخ = الـ ductility خلصت. تجاعيد = صاج اتلوى تحت ضغط."]},
+turning:{tips:[
+`Turning: <b>الشغلانة بتلف</b>. Milling: <b>السكينة بتلف</b>. Drilling: <b>البنطة بتلف</b> والشغلانة ثابتة. Shaper: القلم رايح جاي.`,
+`موازي للمحور = Turning. عمودي على المحور = Facing و Grooving. على المحور = Drilling.`,
+`Drilling على المخرطة → البنطة في <b>Tailstock</b>. أي قلم تاني → <b>Tool post</b>.`,
+`Column <b>مش</b> جزء من المخرطة. لو شفته في الاختيارات غالبًا هو الإجابة.`,
+`في الحسابات استخدم <b>Dm = (D+d)/2</b> في السرعة، وما تنساش تقسم على <b>1000</b> علشان الوحدة m/min.`,
+`Tailstock offset للمسلوب ≤ <b>8°</b>. المسلوب القصير = compound rest. الطويل = attachment.`],
+sum:["أقلام القطع: Carbon steel → HSS (T, M) → Carbides (~1000°C).","سوائل القطع: تبريد + تزييت.","المخرطة: Headstock، Tailstock، Carriage، Tool post، Bed، Lead screw.","العمليات: Turning، Facing، Taper، Grooving، Parting، Boring، Threading، Drilling، Forming.","الرايش: Continuous، Discontinuous، BUE، Serrated.","V = πDN/1000، t = (D−d)/2، Tm = Lc·np/(N·f)."]},
+milling:{tips:[
+`<b>Up</b> = عكس التغذية، الرايشة <b>تكبر</b> (thin → thick). <b>Down</b> = مع التغذية، الرايشة <b>تصغر</b>. افتكر: Down = Decreasing.`,
+`أفقي: <b>S</b>lab، <b>F</b>orm، <b>S</b>traddle، <b>G</b>ang. رأسي: Surfacing (face)، Drilling، T-slots، pockets.`,
+`Milling = <b>multi-point</b> cutter. لو قالك single-point يبقى False.`,
+`في الحسابات رتّب: N ← fm ← La ← L ← i ← T ← MRR. ولازم تحسب عدد المشاوير <b>i</b> الأول.`,
+`fz بالـ mm لكل سنة، fm بالـ mm/min. ما تلخبطش الوحدات.`],
+sum:["Milling: السكينة multi-point بتلف، interrupted cut.","Horizontal (arbor) و Vertical (spindle + quill).","العمليات: Plain، Face، Angular، Form، Gang، Straddle.","Up (conventional) مقابل Down (climb).","v = πDN/1000، fm = fz·z·N، MRR = B·a·fm، T = (L/fm)·i.","La plain = √(a(D−a))، face = 0.5[D − √(D²−B²)]."]},
+drilling:{tips:[
+`رقم <b>118°</b> = point angle. رقم <b>60°</b> = center drill. <b>82–90°</b> = countersink.`,
+`Counter<b>bore</b> = قاع مسطح (bore = تجويف). Counter<b>sink</b> = مخروط (sink = يغطس الراس).`,
+`Reaming = <b>تشطيب</b> ومقاس دقيق. Boring = <b>توسيع</b> وتصليح استقامة. Tapping = <b>قلوظة</b>.`,
+`Depth of cut في الثقب = <b>D/2</b> مش D. ده سؤال True/False مشهور.`,
+`Radial = <b>القطع التقيلة</b>، الأداة بتروح للشغلانة.`,
+`Grooving <b>مش</b> عملية مثقاب.`],
+sum:["Drilling: البنطة بتلف وتتغذى على محورها، الشغلانة ثابتة.","البنطة: Shank، Tang، Neck، Body، Flutes، Land، Lips، Point 118°.","المكن: Bench، Sensitive، Upright، Radial، Turret، Multiple spindle.","العمليات: Drilling، Center drilling، Reaming، Boring، Counterboring، Countersinking، Spot facing، Tapping، Trepanning، Grinding.","N = 1000V/(πD)، T = L/(f·N)، MRR = (πD²/4)·f·N."]},
+shaper:{tips:[
+`Sha<b>per</b> = القلم بيتحرك. Pla<b>ner</b> = الترابيزة بتتحرك. Slotter = رأسي.`,
+`القطع في المشوار <b>الأمامي</b> بس. الرجوع <b>idle</b> وأسرع بسبب Quick Return.`,
+`أرقام: 25–30 mm (بين القلم والشغلانة)، +20 mm طول المشوار، approach <b>10</b>، over-run <b>5</b>، planer table <b>1–15 m</b>، النسبة 1.9 : 1.`,
+`Ram بيشيل الـ tool head. Table بتشيل الشغلانة. Vise بتمسكها.`,
+`التغذية بعد كل دورة <b>عمودية</b> على حركة القلم.`],
+sum:["Shaper: قلم single-point رايح جاي، الشغلانة ثابتة، light duty.","Planer: الترابيزة بالشغلانة رايحة جاية، القلم ثابت، heavy duty.","Slotter: ram رأسي، keyways و blind holes.","Quick return: crank + slotted lever، رجوع أسرع.","Setup: مشوار أطول بـ 20 mm، approach 10 و over-run 5."]}
+};
+
+/* Glossary (flashcards) */
+const G=[
+["intro","Manufacturing","التصنيع: تحويل الخامة لمنتج قيمته أعلى"],["intro","Assembly","تجميع قطعتين أو أكتر"],["intro","Sintering","تسخين البودرة بعد كبسها علشان تلتحم"],["intro","Ductility","المطيلية: تتشكل كتير قبل الكسر"],["intro","Brittleness","القصافة: تتكسر من غير تشكل"],["intro","Hardness","الصلادة: مقاومة الخدش والتغلغل"],["intro","Toughness","المتانة: امتصاص الطاقة لحد الكسر"],["intro","Stiffness","الجساءة: مقاومة التشكل المرن"],["intro","Yield strength","حد الخضوع: بعده التشكل يبقى دائم"],["intro","Ferrous","حديدي (صلب وزهر)"],["intro","Composite","مادة مركبة من خامتين"],
+["casting","Pattern","النموذج اللي بنعمل بيه التجويف"],["casting","Cope / Drag","نص القالب العلوي / السفلي"],["casting","Sprue","الممر الرأسي للصب"],["casting","Riser","خزان يعوّض الانكماش"],["casting","Core","بيعمل التجويف الداخلي"],["casting","Permeability","النفاذية: خروج الغازات من الرمل"],["casting","Misrun","المعدن جمد قبل ما يملا"],["casting","Cold shut","سيلين ما التحموش"],["casting","Die casting","سباكة بالضغط العالي في قالب صلب"],["casting","Centrifugal","سباكة بالطرد المركزي"],
+["welding","Filler metal","معدن الحشو"],["welding","Electrode","سيخ اللحام"],["welding","Flux","مساعد الصهر (البودرة)"],["welding","Slag","الخبث فوق اللحام"],["welding","Consumable","بيسيح ويتصرف"],["welding","Inert gas","غاز خامل (Argon)"],["welding","Brazing","لحام المونة > 450°C"],["welding","Soldering","لحام القصدير ≤ 450°C"],["welding","Spot welding","لحام النقطة"],["welding","Capillary action","الخاصية الشعرية"],
+["forming","Plastic deformation","تشكل لدن (دائم)"],["forming","Die","القالب / الإسطمبة"],["forming","Billet","كتلة معدن للتشكيل"],["forming","Recrystallization","إعادة التبلور"],["forming","Work hardening","التصلد بالتشغيل"],["forming","Rolling","الدرفلة"],["forming","Forging","الحدادة / الطرق"],["forming","Extrusion","البثق"],["forming","Drawing","السحب"],["forming","Springback","ارتداد الصاج بعد الثني"],["forming","Deep drawing","السحب العميق"],
+["turning","Lathe","المخرطة"],["turning","Headstock","الغراب الثابت"],["turning","Tailstock","الغراب المتحرك"],["turning","Carriage","العربة"],["turning","Chuck","الظرف"],["turning","Feed","التغذية mm/rev"],["turning","Depth of cut","عمق القطع"],["turning","Facing","تشغيل الوش"],["turning","Boring","توسيع داخلي"],["turning","Taper","مسلوب / مخروطي"],["turning","Rake angle","زاوية الجرف"],["turning","Clearance angle","زاوية الخلوص"],["turning","Chip","رايش"],
+["milling","Milling cutter","سكينة الفريزة"],["milling","Arbor","عمود حمل السكاكين"],["milling","Up milling","تفريز عكس التغذية"],["milling","Climb milling","تفريز مع التغذية"],["milling","Gang milling","كذا سكينة مع بعض"],["milling","MRR","معدل إزالة المعدن"],
+["drilling","Twist drill","بنطة حلزونية"],["drilling","Flute","المجرى الحلزوني"],["drilling","Reaming","تشطيب الخرم"],["drilling","Tapping","قلوظة داخلية"],["drilling","Counterboring","تجويف قاعه مسطح"],["drilling","Countersinking","بُق مخروطي"],["drilling","Radial drill","مثقاب ذو دراع"],
+["shaper","Shaper","المقشطة"],["shaper","Planer","المسحاج"],["shaper","Slotter","مقشطة رأسية"],["shaper","Ram","الكبّاس اللي شايل القلم"],["shaper","Stroke","المشوار"],["shaper","Quick return","آلية الرجوع السريع"],["shaper","Vise","المنجلة"]];
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[]; const later=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};
+let raf=0; const loops=[]; function addLoop(f){loops.push(f);if(!raf)raf=requestAnimationFrame(tick)}
+let last=0; function tick(t){const dt=Math.min(50,t-(last||t));last=t;loops.forEach(f=>f(dt));raf=loops.length?requestAnimationFrame(tick):0}
+function stopAll(){timers.forEach(clearInterval);timers=[];loops.length=0;cancelAnimationFrame(raf);raf=0;last=0}
+
+/* ---------- storage ---------- */
+let S={};try{S=JSON.parse(localStorage.getItem('mfg-scores')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('mfg-scores',JSON.stringify(S))}catch(e){}}
+function total(){let t=0;for(const k in S)t+=(S[k].best||0);$('#tot').textContent=t+' نقطة';}
+
+/* ---------- nav ---------- */
+const NAV=[["home","الرئيسية"],...L.map(l=>[l.id,l.n+" · "+l.ar.split(':')[0]]),["cards","فلاش كاردز"],["challenge","التحدي الكبير"]];
+$('#nav').innerHTML=NAV.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('');
+
+/* ---------- quiz ---------- */
+function quizHTML(id,qs,title){
+ return `<div class="quiz" id="qz-${id}"><div class="qscore"><div><h2 style="margin:0">${title||'كويز المحاضرة'}</h2><div style="opacity:.8">اختار الإجابة وهتعرف فورًا صح ولا غلط وليه. الأسئلة بالإنجليزي زي الامتحان.</div></div><div><span class="big" data-s>0</span><span style="opacity:.8"> / ${qs.length}</span></div></div>
+ ${qs.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en">${i+1}. ${q.q}</span></p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(97+j)}) ${o}</button>`).join('')}</div><div class="fb hide"></div></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn y" data-reset>أعيد الكويز</button></div></div>`}
+function bindQuiz(id,qs,onDone){
+ const box=$('#qz-'+id);let sc=0,done=0;
+ box.addEventListener('click',e=>{
+  if(e.target.closest('[data-reset]')){sc=0;done=0;$('[data-s]',box).textContent=0;$$('.q',box).forEach(q=>{$$('.opt',q).forEach(b=>{b.disabled=false;b.className='opt'});$('.fb',q).className='fb hide'});return}
+  const b=e.target.closest('.opt');if(!b||b.disabled)return;
+  const qd=b.closest('.q'),q=qs[+qd.dataset.i],j=+b.dataset.j;
+  $$('.opt',qd).forEach(x=>x.disabled=true);
+  $$('.opt',qd)[q.a].classList.add('ok');
+  const ok=j===q.a;if(!ok)b.classList.add('bad');else sc++;done++;
+  const fb=$('.fb',qd);fb.classList.remove('hide');fb.innerHTML=(ok?'<b>برافو! صح.</b> ':'<b>لأ، الإجابة الصح: '+String.fromCharCode(97+q.a)+'.</b> ')+q.e;
+  $('[data-s]',box).textContent=sc;
+  if(done===qs.length&&onDone)onDone(sc);
+ });
+}
+
+/* ---------- pages ---------- */
+function home(){
+ app.innerHTML=`<section class="hero band"><div class="wrap"><div>
+ <h1>Manufacturing بالمصري</h1>
+ <p>محاضرات المادة الثمانية مشروحة بالعربي البسيط، والمصطلحات بالإنجليزي زي ما هتلاقيها في الامتحان.</p>
+ <div class="row"><a class="btn y" href="#intro">ابدأ من الأول</a><a class="btn g" href="#challenge">التحدي الكبير</a></div></div>
+ <div>${latheSVG('hero')}</div></div></section>
+ <section class="band" style="background:var(--steel);color:#fff"><div class="wrap two"><div><video id="vid" src="explainer.mp4" controls preload="metadata" playsinline style="width:100%;border-radius:16px;background:#000;display:block"></video></div>
+ <div><h2>فيديو الشرح</h2><p>جولة سريعة في المحاضرات الثمانية في 3 دقايق ونص. اختار المحاضرة اللي عايز تشوفها:</p><div class="chips" id="vch">${L.map(l=>`<button class="chip" data-t="${CH[l.id][0]}">${l.ar.split(':')[0]}</button>`).join('')}</div></div></div></section>
+ <section class="band"><div class="wrap"><h2>اختار محاضرة</h2><p class="small">كل كارت بيوريك تقدمك في الكويز بتاعه.</p>
+ <div class="grid">${L.map(l=>{const b=(S[l.id]?.best||0),p=Math.round(b/l.quiz.length*100);return `<a class="lec" href="#${l.id}"><div class="n">${l.n}</div><h3>${l.ar}</h3><div class="en small">${l.en}</div><div class="bar"><i style="width:${p}%"></i></div><div class="small">${b} / ${l.quiz.length} في الكويز</div></a>`}).join('')}
+ <a class="lec" href="#cards" style="background:var(--steel);color:#fff"><div class="n" style="color:var(--yel)">${G.length} كارت</div><h3>فلاش كاردز المصطلحات</h3><div class="small" style="color:#ffffffaa">احفظ المصطلح الإنجليزي ومعناه.</div></a>
+ <a class="lec" href="#challenge" style="background:var(--hot);color:#fff"><div class="n" style="color:#fff">مراجعة شاملة</div><h3>التحدي الكبير</h3><div class="small" style="color:#ffffffcc">أسئلة عشوائية من كل المحاضرات بالوقت.</div></a></div></div></section>
+ <section class="band" style="background:var(--card)"><div class="wrap two"><div><h2>إزاي تذاكر بالصفحة دي؟</h2>
+ <p>1) اقرأ <b>الفكرة في جملة</b> فوق كل محاضرة. 2) العب في <b>المعمل</b>: دوس وحرّك، الرسمة بتشرحلك. 3) احفظ الصندوق الأصفر <b>"احفظها كده للامتحان"</b> لأنه الجمل الإنجليزي اللي بتيجي في الامتحان. 4) اقرأ <b>Tips & Tricks</b> و<b>الملخص</b>. 5) حل الكويز لحد ما تجيب الدرجة النهائية.</p></div>
+ <div class="exam"><h4>مثال لصندوق الامتحان</h4><ul><li><b>Manufacturing</b> is the transformation of materials into items of greater value.</li></ul></div></div></section>`;
+ startLathe('hero',true);
+ $('#vch').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const v=$('#vid');v.currentTime=+b.dataset.t;v.play().catch(()=>{})};
+}
+
+function lecture(l){
+ const x=X[l.id],labParts=LAB[l.id].html().split('<!--game-->');
+ app.innerHTML=`<section class="lhead band"><div class="wrap"><div class="sub">${l.n} · ${l.en}</div><h1>${l.ar}</h1><div class="idea">${l.idea}</div>
+ <div class="toc">${l.secs.map(s=>`<a href="#${l.id}" data-go="s-${s.id}">${s.h}</a>`).join('')}<a href="#${l.id}" data-go="lab">المعمل</a><a href="#${l.id}" data-go="video">الفيديو</a><a href="#${l.id}" data-go="tips">Tips & ملخص</a><a href="#${l.id}" data-go="qz-${l.id}">الكويز</a></div></div></section>
+ <section class="band"><div class="wrap"><div class="lab" id="lab">${labParts[0]}</div></div></section>
+ <section class="band" id="video" style="background:var(--steel);color:#fff"><div class="wrap two"><div><video src="explainer.mp4#t=${CH[l.id][0]},${CH[l.id][1]}" controls preload="metadata" playsinline style="width:100%;border-radius:16px;background:#000;display:block"></video></div><div><h2>فيديو المحاضرة</h2><p>ملخص سريع بالصور المتحركة لأهم أفكار المحاضرة.</p></div></div></section>
+ ${l.secs.map(s=>`<section class="sec band" id="s-${s.id}"><div class="wrap two"><div><h2>${s.h} <span class="en small" style="font-size:18px">${s.en}</span></h2>${s.body}</div>
+ <aside class="exam"><h4>احفظها كده للامتحان</h4><ul>${s.exam.map(e=>`<li>${e}</li>`).join('')}</ul></aside></div></section>`).join('')}
+ <section class="band" id="tips" style="background:var(--card)"><div class="wrap two"><div><h2>Tips & Tricks</h2>${x.tips.map(t=>`<div class="tip" style="background:var(--bg)">${t}</div>`).join('')}</div>
+ <div><h2>الملخص في دقيقة</h2><ol style="padding-inline-start:22px">${x.sum.map(s=>`<li style="margin-bottom:8px">${s}</li>`).join('')}</ol></div></div></section>
+ ${labParts[1]?`<section class="band" id="game"><div class="wrap"><div class="lab"><h3>تحدّى نفسك</h3><p class="small">بعد ما قريت الشرح، جرّب تطبّق.</p>${labParts[1]}</div></div></section>`:''}
+ <section class="band"><div class="wrap">${quizHTML(l.id,l.quiz)}
+ <div class="row" style="margin-top:18px">${nextLinks(l)}</div></div></section>`;
+ LAB[l.id].init();
+ bindQuiz(l.id,l.quiz,sc=>{S[l.id]=S[l.id]||{};S[l.id].best=Math.max(S[l.id].best||0,sc);save();total()});
+ app.addEventListener('click',goSec);
+}
+function goSec(e){const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.go)?.scrollIntoView({behavior:RM?'auto':'smooth'})}
+function nextLinks(l){const i=L.indexOf(l);return (i>0?`<a class="btn g" href="#${L[i-1].id}">المحاضرة اللي فاتت</a>`:'')+(i<L.length-1?`<a class="btn o" href="#${L[i+1].id}">المحاضرة الجاية: ${L[i+1].ar}</a>`:`<a class="btn o" href="#challenge">يلا على التحدي الكبير</a>`)}
+
+function cards(){
+ app.innerHTML=`<section class="lhead band"><div class="wrap"><h1>فلاش كاردز</h1><div class="idea">دوس على الكارت يقلب ويوريك المعنى. حاول تفتكر المعنى قبل ما تقلب.</div>
+ <div class="chips" id="cf"><button class="chip" aria-pressed="true" data-f="all">الكل</button>${L.map(l=>`<button class="chip" aria-pressed="false" data-f="${l.id}">${l.ar.split(':')[0]}</button>`).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><div class="row" style="margin-bottom:12px"><button class="btn g" id="shuf">لخبط الكروت</button><button class="btn g" id="flipall">اقلب الكل</button></div><div class="cards" id="cl"></div></div></section>`;
+ let f='all',list=G.slice();
+ const draw=()=>{$('#cl').innerHTML=list.filter(g=>f==='all'||g[0]===f).map(g=>`<button class="fc"><span class="e">${g[1]}</span><span class="a hide">${g[2]}</span><small>اضغط للقلب</small></button>`).join('')};
+ draw();
+ $('#cf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;$$('#cf .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};
+ $('#cl').onclick=e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('on');$('.a',c).classList.toggle('hide')};
+ $('#shuf').onclick=()=>{list.sort(()=>Math.random()-.5);draw()};
+ $('#flipall').onclick=()=>$$('#cl .fc').forEach(c=>{c.classList.add('on');$('.a',c).classList.remove('hide')});
+}
+
+function challenge(){
+ app.innerHTML=`<section class="lhead band"><div class="wrap"><h1>التحدي الكبير</h1><div class="idea">12 سؤال عشوائي من كل المحاضرات، وكل سؤال ليه <b>25 ثانية</b>. الإجابات الصح ورا بعض بتعمل <b>streak</b>. جاهز؟</div></div></section>
+ <section class="band"><div class="wrap"><div class="quiz" id="ch"><div class="row"><button class="btn y" id="go">ابدأ التحدي</button><span id="best" style="opacity:.85"></span></div></div></div></section>`;
+ const best=()=>{$('#best').textContent=S._ch?'أحسن نتيجة ليك: '+S._ch.best+' / 12':''};best();
+ $('#go').onclick=run;
+ function run(){
+  const pool=[];L.forEach(l=>l.quiz.forEach(q=>pool.push([l,q])));pool.sort(()=>Math.random()-.5);
+  const qs=pool.slice(0,12);let i=0,sc=0,st=0,mx=0,tl=25,tm;
+  const box=$('#ch');
+  const show=()=>{
+   if(i>=qs.length){clearInterval(tm);S._ch={best:Math.max(S._ch?.best||0,sc)};save();total();
+    box.innerHTML=`<h2>خلصت! <span class="big">${sc} / 12</span></h2><p>أطول streak: ${mx}. ${sc>=10?'ممتاز، إنت جاهز للامتحان.':sc>=7?'كويس جدًا، راجع المحاضرات اللي غلطت فيها.':'ولا يهمك، ارجع للمعمل والملخص وجرب تاني.'}</p><div class="row"><button class="btn y" id="go">تحدي جديد</button><a class="btn g" style="color:#fff" href="#home">الرئيسية</a></div>`;$('#go').onclick=run;return}
+   const [l,q]=qs[i];tl=25;
+   box.innerHTML=`<div class="qscore"><div>سؤال ${i+1} / 12 · <span style="opacity:.8">${l.ar}</span></div><div>Streak: <b style="color:var(--yel)">${st}</b> · النقط: <b style="color:var(--yel)">${sc}</b></div></div>
+   <div class="bar" style="background:#ffffff30"><i id="tb" style="width:100%;background:var(--yel)"></i></div>
+   <div class="q"><p class="qt"><span class="en">${q.q}</span></p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(97+j)}) ${o}</button>`).join('')}</div><div class="fb hide"></div></div>
+   <button class="btn y hide" id="nx">السؤال اللي بعده</button>`;
+   clearInterval(tm);tm=later(()=>{tl-=.25;const b=$('#tb');if(b)b.style.width=Math.max(0,tl/25*100)+'%';if(tl<=0)answer(-1)},250);
+   $$('.opt',box).forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+   function answer(j){clearInterval(tm);const os=$$('.opt',box);if(os[0].disabled)return;os.forEach(b=>b.disabled=true);os[q.a].classList.add('ok');
+    const ok=j===q.a;if(ok){sc++;st++;mx=Math.max(mx,st)}else{st=0;if(j>=0)os[j].classList.add('bad')}
+    const fb=$('.fb',box);fb.classList.remove('hide');fb.innerHTML=(j<0?'<b>الوقت خلص!</b> ':ok?'<b>صح!</b> ':'<b>غلط.</b> ')+q.e;
+    const nx=$('#nx');nx.classList.remove('hide');nx.onclick=()=>{i++;show()};nx.focus()}
+  };show();
+ }
+}
+
+/* ---------- LATHE (shared) ---------- */
+function latheSVG(k){return `<svg viewBox="0 0 640 300" id="lt-${k}" role="img" aria-label="Center lathe diagram">
+<defs><linearGradient id="mt-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dee1"/><stop offset=".5" stop-color="#9aa4aa"/><stop offset="1" stop-color="#5d666c"/></linearGradient><clipPath id="wc-${k}"><rect id="wcr-${k}" x="175" y="128" width="265" height="44"/></clipPath></defs>
+<ellipse cx="320" cy="290" rx="300" ry="8" fill="#00000030"/>
+<g data-p="bed"><rect x="30" y="210" width="580" height="26" rx="3" fill="#2b3a42"/><rect x="30" y="210" width="580" height="5" fill="#4b5d66"/><rect x="60" y="236" width="40" height="50" fill="#22303a"/><rect x="540" y="236" width="40" height="50" fill="#22303a"/></g>
+<g data-p="lead"><line x1="40" y1="246" x2="600" y2="246" stroke="#c9b26a" stroke-width="5" stroke-dasharray="3 3"/></g>
+<g data-p="head"><rect x="30" y="80" width="125" height="130" rx="6" fill="#3d5260"/><rect x="30" y="80" width="125" height="14" rx="6" fill="#ffd400"/><circle cx="70" cy="150" r="9" fill="#fff" opacity=".85"/><circle cx="110" cy="150" r="9" fill="#fff" opacity=".85"/><text x="92" y="122" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">HEADSTOCK</text></g>
+<g data-p="chuck"><rect x="155" y="112" width="22" height="76" rx="3" fill="url(#mt-${k})" stroke="#333"/><rect x="160" y="104" width="12" height="16" fill="#555"/><rect x="160" y="180" width="12" height="16" fill="#555"/></g>
+<g data-p="work"><g id="wk-${k}"><rect x="175" y="128" width="265" height="44" fill="url(#mt-${k})"/></g>
+<g clip-path="url(#wc-${k})"><g id="st-${k}">${Array.from({length:30},(_,i)=>`<line x1="${175+i*10}" y1="120" x2="${185+i*10}" y2="180" stroke="#ffffff55" stroke-width="2"/>`).join('')}</g></g></g>
+<g id="hole-${k}"></g>
+<g data-p="tail"><rect x="490" y="104" width="80" height="106" rx="6" fill="#3d5260"/><rect x="490" y="104" width="80" height="12" rx="6" fill="#ffd400"/><g id="ql-${k}"><rect x="445" y="141" width="48" height="18" fill="url(#mt-${k})" stroke="#333"/><polygon points="445,141 432,150 445,159" fill="#777"/></g><text x="530" y="190" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">TAILSTOCK</text></g>
+<g data-p="carr" id="cr-${k}"><rect x="-50" y="190" width="100" height="20" rx="3" fill="#3d5260"/><rect x="-30" y="180" width="60" height="12" fill="#56707f"/><g id="tp-${k}"><rect x="-14" y="172" width="28" height="10" fill="#22303a"/><polygon points="-6,172 6,172 0,173" fill="#ffd400"/><rect x="-4" y="160" width="8" height="14" fill="#ffd400"/><polygon points="-4,160 4,160 0,152" fill="#ffd400"/></g></g>
+<g id="chips-${k}"></g>
+<text x="300" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" id="lab-${k}"></text>
+</svg>`}
+const LATHE={};
+function startLathe(k,auto){
+ const s=$('#lt-'+k);if(!s)return;
+ const st={op:'turn',p:0,run:true,k};LATHE[k]=st;
+ const cr=$('#cr-'+k,s),wk=$('#wk-'+k,s),stp=$('#st-'+k,s),ql=$('#ql-'+k,s),hole=$('#hole-'+k,s),tp=$('#tp-'+k,s),ch=$('#chips-'+k,s),lab=$('#lab-'+k,s),wcr=$('#wcr-'+k,s);
+ let off=0;
+ const names={turn:'Cylindrical turning: tool moves PARALLEL to axis',face:'Facing: tool moves PERPENDICULAR to axis',part:'Parting off / grooving: tool moves perpendicular',drill:'Drilling: drill in TAILSTOCK moves ALONG the axis',taper:'Taper turning: tool moves at an angle'};
+ function draw(){
+  const p=st.p;let cx=470,tipY=172,w='',h='';tp.setAttribute('transform','');ql.setAttribute('transform','');
+  if(st.op==='turn'){cx=440-p*250;w=`<rect x="175" y="128" width="${cx-175}" height="44" fill="url(#mt-${k})"/><rect x="${cx}" y="134" width="${440-cx}" height="32" fill="url(#mt-${k})"/>`;tipY=166;wcr.setAttribute('y',128);}
+  else if(st.op==='taper'){cx=440-p*250;const y=(x)=>128+ (x-190)/250*10;w=`<rect x="175" y="128" width="${cx-175}" height="44" fill="url(#mt-${k})"/><polygon points="${cx},${Math.min(150,128+(cx-175)*0.04)} 440,${128+265*0.04} 440,${172-265*0.04} ${cx},${Math.max(150,172-(cx-175)*0.04)}" fill="url(#mt-${k})"/>`;tipY=172-(cx-175)*0.04;}
+  else if(st.op==='face'){cx=436;const end=440-p*8;w=`<rect x="175" y="128" width="${end-175}" height="44" fill="url(#mt-${k})"/>`;tipY=200-p*52;if(p<.05)tipY=200;}
+  else if(st.op==='part'){cx=330;const d=p*22;w=`<rect x="175" y="128" width="265" height="44" fill="url(#mt-${k})"/><rect x="325" y="${172-d}" width="10" height="${d}" fill="var(--card)"/>`;tipY=180-p*30;}
+  else if(st.op==='drill'){cx=560;w=`<rect x="175" y="128" width="265" height="44" fill="url(#mt-${k})"/>`;const dx=p*160;ql.setAttribute('transform',`translate(${-dx},0)`);h=`<rect x="${440-dx}" y="143" width="${dx}" height="14" fill="#1a1a1a" opacity=".6"/><rect x="${430-dx}" y="145" width="${dx+12}" height="10" fill="#c9a227"/>`;}
+  wk.innerHTML=w;hole.innerHTML=h;
+  cr.setAttribute('transform',`translate(${cx},0)`);
+  tp.setAttribute('transform',`translate(0,${tipY-152})`);
+  lab.textContent=names[st.op];
+  // chips
+  if(st.run&&st.op!=='drill'&&p>.02&&p<.98&&Math.random()<.5){const c=document.createElementNS('http://www.w3.org/2000/svg','path');c.setAttribute('d',`M${cx} ${tipY} q8 ${8+Math.random()*10} ${-6+Math.random()*12} ${18+Math.random()*14}`);c.setAttribute('stroke','#c9a227');c.setAttribute('fill','none');c.setAttribute('stroke-width','2');c.dataset.t=0;ch.appendChild(c)}
+  $$('path',ch).forEach(c=>{c.dataset.t=+c.dataset.t+1;if(c.dataset.t>20)c.remove();else c.setAttribute('opacity',1-c.dataset.t/20)});
+ }
+ addLoop(dt=>{if(!document.body.contains(s))return;off=(off+dt*.12)%20;stp.setAttribute('transform',`translate(0,${-off})`);
+  if(st.run){st.p+=dt/ (RM?600:4200);if(st.p>1){st.p=0;if(auto){const o=['turn','face','taper','part','drill'];st.op=o[(o.indexOf(st.op)+1)%o.length]}}}draw()});
+ draw();return st;
+}
+
+/* ---------- LABS ---------- */
+const info=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+const LAB={};
+const CH={intro:[7.7,37.4],casting:[37.4,65.2],welding:[65.2,88.8],forming:[88.8,111],turning:[111,138.7],milling:[138.7,158],drilling:[158,184.2],shaper:[184.2,202.3]};
+/* intro */
+LAB.intro={html:()=>`<h3>المعمل: صنّف بنفسك</h3>
+<p><b>1) شجرة الـ Shaping processes:</b> اختار نوع وشوف الخامة بتبدأ إزاي.</p>
+<div class="chips" id="sh">${[["sol","Solidification"],["par","Particulate"],["def","Deformation"],["rem","Material removal"]].map(([k,t])=>`<button class="chip" aria-pressed="false" data-k="${k}">${t}</button>`).join('')}</div>
+<div class="two"><svg viewBox="0 0 400 150" id="shs"></svg><div class="info" id="shi">دوس على أي نوع فوق.</div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<p><b>2) مؤشر الكربون:</b> حرّك نسبة الكربون وشوف الصلب بيتحول لإيه.</p>
+<input type="range" id="cb" min="0" max="4" step="0.05" value="0.1" aria-label="Carbon percent">
+<div class="two"><div class="info" id="cbi"></div><div><div class="small">Hardness / Strength</div><div class="bar" style="height:14px"><i id="hb" style="background:var(--hot)"></i></div><div class="small" style="margin-top:8px">Ductility</div><div class="bar" style="height:14px"><i id="db" style="background:var(--ok)"></i></div></div></div>
+<!--game--><div class="tip" style="background:var(--bg)">افتكر قبل ما تختار: <b class="t">Metal</b> = معادن (حديد، نحاس، تيتانيوم). <b class="t">Ceramic</b> = أكاسيد وكربيدات وزجاج وأسمنت وبورسلين. <b class="t">Polymer</b> = بلاستيك ومطاط. <b class="t">Composite</b> = خليط من خامتين (فايبرجلاس، كربون فايبر، خشب، عظم).</div><p><b>لعبة التصنيف:</b> الخامة دي من أنهي عيلة؟ <span id="ms" class="t"></span></p>
+<div class="big" id="mi" style="font-size:28px"></div>
+<div class="chips" id="mc">${["Metal","Ceramic","Polymer","Composite"].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div><div class="info" id="mf">اختار الإجابة.</div>`,
+init(){
+ const D={sol:["Liquid / semifluid","ساخن لحد ما يبقى سايل، يتصب ويجمد.","Metal casting, plastic molding","M0 120 q40 -60 80 0 z"],par:["Powders","بودرة معدن أو سيراميك بتتكبس وبعدين تتسخن (Sintering).","Pressing & sintering",""],def:["Ductile solid","قوة أكبر من الـ yield strength بتغيّر الشكل.","Forging, Extrusion",""],rem:["Ductile or brittle solid","بنشيل الزيادة لحد ما يفضل الشكل المطلوب.","Turning, Drilling, Milling, Grinding",""]};
+ const art={sol:`<rect x="150" y="60" width="100" height="70" fill="var(--sand)"/><rect x="175" y="80" width="50" height="40" fill="#e8461e"/><path d="M190 10 q10 30 10 70" stroke="#e8461e" stroke-width="10" fill="none"/>`,
+ par:Array.from({length:40},(_,i)=>`<circle cx="${140+(i%10)*12}" cy="${70+Math.floor(i/10)*14}" r="5" fill="var(--metal)"/>`).join('')+`<rect x="130" y="40" width="140" height="12" fill="#2b3a42"/><text x="200" y="35" text-anchor="middle" font-size="12" fill="currentColor">press ↓ then heat</text>`,
+ def:`<rect x="140" y="25" width="120" height="20" fill="#2b3a42"/><rect x="140" y="125" width="120" height="20" fill="#2b3a42"/><rect x="160" y="60" width="80" height="50" rx="6" fill="#e8461e"/><text x="200" y="20" text-anchor="middle" font-size="12" fill="currentColor">F > yield strength</text>`,
+ rem:`<rect x="120" y="60" width="160" height="50" fill="var(--metal)"/><rect x="120" y="60" width="60" height="12" fill="var(--card)"/><polygon points="180,40 200,40 190,62" fill="#ffd400"/><path d="M175 60 q-10 -20 -25 -15" stroke="#c9a227" stroke-width="3" fill="none"/>`};
+ $('#sh').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#sh .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const d=D[b.dataset.k];$('#shs').innerHTML=art[b.dataset.k];info('shi',`<b>Starting material:</b> <span class="t">${d[0]}</span><br>${d[1]}<br><b>Examples:</b> <span class="t">${d[2]}</span>`)};
+ $('#sh .chip').click();
+ const cb=$('#cb');const up=()=>{const c=+cb.value;let n,u,ex;
+  if(c<0.2){n="Low carbon steel (mild)";u="طري وسهل التشكيل";ex="nails, wire, pipe, rivets, car body panels"}
+  else if(c<0.8){n="Medium carbon steel";u="أقوى، للأجزاء اللي محتاجة strength";ex="gears, shafts, axles, rods, chassis"}
+  else if(c<=1.2){n="High carbon steel";u="صلادة عالية، بس أقصف";ex="hammers, chisels, drills, springs"}
+  else if(c<2){n="Very high carbon steel (beyond lecture range)";u="المحاضرة بتقف عند 1.2% للصلب";ex="—"}
+  else{n="Cast iron";u="انصهاره أقل من الصلب بحوالي 300°C فممتاز للسباكة، بس قصيف";ex="Grey, White, Ductile (nodular), Malleable"}
+  info('cbi',`<div class="big" style="font-size:30px">${c.toFixed(2)}% C</div><b class="t">${n}</b><br>${u}<br><span class="small">Examples: </span><span class="en">${ex}</span>`);
+  $('#hb').style.width=Math.min(100,15+c/4*85)+'%';$('#db').style.width=Math.max(5,95-c/4*90)+'%'};cb.oninput=up;up();
+ const M=[["Steel","Metal"],["Alumina Al₂O₃","Ceramic"],["Rubber","Polymer"],["Fibreglass (GFRP)","Composite"],["Glass","Ceramic"],["Copper","Metal"],["Wood","Composite"],["Cement","Ceramic"],["Plastic bag","Polymer"],["Carbon fibre reinforced plastic","Composite"],["Titanium","Metal"],["Porcelain","Ceramic"],["Bone","Composite"],["Silicon carbide SiC","Ceramic"]];
+ let i=0,sc=0,n=0;const nx=()=>{$('#mi').textContent=M[i%M.length][0];$('#ms').textContent=`${sc}/${n}`;$$('#mc .chip').forEach(c=>c.className='chip')};nx();
+ $('#mc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const a=M[i%M.length][1];n++;if(b.dataset.c===a){sc++;b.classList.add('ok');info('mf',`صح! ${M[i%M.length][0]} = <b class="t">${a}</b>`)}else{b.classList.add('bad');info('mf',`لأ، ${M[i%M.length][0]} = <b class="t">${a}</b>`)}i++;setTimeout(()=>$('#mi')&&nx(),900)};
+}};
+
+/* casting */
+LAB.casting={html:()=>`<h3>المعمل: اعمل مسبوكة رملية خطوة بخطوة</h3>
+<svg viewBox="0 0 600 330" id="cs" role="img" aria-label="Sand casting steps"></svg>
+<div class="chips" id="cst">${["1. Pattern","2. Mold + core","3. Pour","4. Solidify","5. Break mold","6. Clean"].map((t,i)=>`<button class="chip" aria-pressed="${i==0}" data-s="${i}">${t}</button>`).join('')}</div>
+<div class="info" id="csi"></div>
+<!--game--><div class="tip" style="background:var(--bg)">الأوصاف دي من جدول <b>عيوب السباكة</b> اللي فوق. لو مش فاكر، ارجع للجدول الأول.</div><p><b>لعبة العيوب:</b> اقرأ الوصف واختار اسم العيب. <span class="t" id="dfs"></span></p>
+<div class="info" id="dfq" style="border-style:solid"></div>
+<div class="chips" id="dfc">${["Misrun","Cold shut","Sand blow","Pin holes","Shrinkage cavity","Penetration","Mold shift"].map(d=>`<button class="chip" data-d="${d}">${d}</button>`).join('')}</div>`,
+init(){
+ const txt=["بنحط <b class='t'>pattern</b> (نموذج بشكل القطعة) جوه <b class='t'>flask</b> ونكبس الرمل حواليه في النصين: <b class='t'>cope</b> فوق و <b class='t'>drag</b> تحت.","نفتح القالب ونشيل النموذج فيفضل <b class='t'>cavity</b>. نحط <b class='t'>core</b> علشان الخرم اللي في النص، ونعمل <b class='t'>sprue</b> و <b class='t'>runner</b> و <b class='t'>riser</b>.","بنصب المعدن السايح في الـ sprue، يمشي في الـ runner ويملا التجويف والـ riser.","نسيبه يجمد. الـ riser بيغذّي القطعة بمعدن وهي بتنكمش علشان ما يحصلش <b class='t'>shrinkage cavity</b>.","نكسر القالب الرمل (Expendable mold) ونطلّع المسبوكة.","نقص الـ sprue والـ riser (gating system)، وننضّف ونفحص. وأحيانًا معالجة حرارية."];
+ let cur=0;
+ function draw(s){
+  const sand=s<4?`<rect x="90" y="60" width="420" height="110" fill="var(--sand)"/><rect x="90" y="170" width="420" height="120" fill="var(--sand)" style="filter:brightness(.92)"/><rect x="90" y="60" width="420" height="230" fill="none" stroke="#5b4a2a" stroke-width="4"/><line x1="80" y1="170" x2="520" y2="170" stroke="#5b4a2a" stroke-dasharray="8 5" stroke-width="2"/>`
+   :`<g opacity=".35">${Array.from({length:24},(_,i)=>`<circle cx="${90+Math.random()*420}" cy="${250+Math.random()*40}" r="${6+Math.random()*10}" fill="var(--sand)"/>`).join('')}</g>`;
+  const metal=s>=3?'#8c969c':'#ff6a1f';
+  const gate=`<rect x="140" y="60" width="22" height="95" fill="${metal}"/><rect x="140" y="148" width="90" height="16" fill="${metal}"/><rect x="400" y="80" width="36" height="75" fill="${metal}"/><rect x="370" y="148" width="66" height="16" fill="${metal}"/>`;
+  const part=`<path d="M220 130 h160 v80 h-160z M300 148 a22 22 0 1 0 0.1 0z" fill="${metal}" fill-rule="evenodd"/>`;
+  let g='';
+  if(s===0)g=`<rect x="220" y="130" width="160" height="80" rx="2" fill="#a0632f"/><text x="300" y="175" text-anchor="middle" fill="#fff" font-size="14">pattern</text>`;
+  if(s===1)g=`<rect x="220" y="130" width="160" height="80" fill="#2a2a2a"/><rect x="140" y="60" width="22" height="95" fill="#2a2a2a"/><rect x="140" y="148" width="90" height="16" fill="#2a2a2a"/><rect x="400" y="80" width="36" height="75" fill="#2a2a2a"/><rect x="370" y="148" width="66" height="16" fill="#2a2a2a"/><circle cx="300" cy="170" r="22" fill="#c9a061" stroke="#5b4a2a"/>`;
+  if(s===2)g=`<rect x="220" y="130" width="160" height="80" fill="#2a2a2a"/><circle cx="300" cy="170" r="22" fill="#c9a061"/><clipPath id="pc"><rect x="0" y="290" width="600" height="0">${RM?'':'<animate attributeName="y" from="290" to="40" dur="3s" fill="freeze"/><animate attributeName="height" from="0" to="250" dur="3s" fill="freeze"/>'}</rect></clipPath><g clip-path="url(#pc)">${gate}${part}</g><path d="M95 10 l60 0 l-8 35 l-44 0z" fill="#555"/><path d="M150 40 q2 10 1 22" stroke="#ff6a1f" stroke-width="8" fill="none"/><circle cx="300" cy="170" r="22" fill="#c9a061" stroke="#5b4a2a"/>`;
+  if(s===3)g=gate+part+`<circle cx="300" cy="170" r="22" fill="#c9a061" stroke="#5b4a2a"/>`;
+  if(s===4)g=gate+part;
+  if(s===5)g=part+`<text x="300" y="240" text-anchor="middle" font-size="14" fill="currentColor">finished casting</text>`;
+  if(s===2&&RM)g=g.replace('height="0"','height="250"').replace('y="290"','y="40"');
+  const lb=s<4?`<g font-size="13" fill="currentColor" font-weight="600"><text x="525" y="110">COPE</text><text x="525" y="240">DRAG</text><text x="526" y="174" font-size="11">parting line</text>${s>0?`<text x="128" y="52">SPRUE</text><text x="400" y="72">RISER</text>${s<5?`<text x="300" y="228" text-anchor="middle">CORE ↑</text>`:''}<text x="175" y="182">runner</text>`:''}</g>`:'';
+  $('#cs').innerHTML=sand+g+lb;info('csi',`<b>الخطوة ${s+1}:</b> ${txt[s]}`);
+ }
+ draw(0);
+ $('#cst').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=+b.dataset.s;$$('#cst .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw(cur)};
+ const DF=[["Misrun","المعدن جمد قبل ما يملا التجويف كله، فالقطعة ناقصة."],["Cold shut","سيلين من المعدن اتقابلوا بس ما التحموش لأنهم جمدوا بدري."],["Sand blow","فقاعة غاز كبيرة شكلها بالونة من غازات القالب وقت الصب."],["Pin holes","فقاعات غاز صغيرة كتير عند السطح أو تحته بشوية."],["Shrinkage cavity","تجويف أو هبوط بسبب انكماش المعدن، مفيش معدن كفاية لآخر حتة بتجمد."],["Penetration","المعدن سيولته عالية فدخل بين حبيبات الرمل وبقى السطح خليط معدن ورمل."],["Mold shift","درجة عند خط الفصل لأن الـ cope اتزحلق جنب الـ drag."]];
+ let k=0,sc=0,n=0,ord=DF.map((_,i)=>i).sort(()=>Math.random()-.5);
+ const q=()=>{info('dfq',DF[ord[k%7]][1]);$('#dfs').textContent=sc+'/'+n;$$('#dfc .chip').forEach(c=>c.className='chip')};q();
+ $('#dfc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const a=DF[ord[k%7]][0];n++;if(b.dataset.d===a){sc++;b.classList.add('ok')}else{b.classList.add('bad');$$('#dfc .chip').find(c=>c.dataset.d===a).classList.add('ok')}k++;setTimeout(()=>$('#dfq')&&q(),1100)};
+}};
+
+/* welding */
+LAB.welding={html:()=>`<h3>المعمل: دائرة اللحام بالقوس SMAW</h3><p class="small">دوس على أي جزء في الرسمة.</p>
+<svg viewBox="0 0 640 280" id="ws" role="img" aria-label="Shielded metal arc welding circuit">
+<g data-k="mach" style="cursor:pointer"><rect x="20" y="70" width="120" height="120" rx="10" fill="#2b3a42"/><rect x="35" y="85" width="90" height="40" rx="4" fill="#ffd400"/><text x="80" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#151515">100–1000 A</text><circle cx="55" cy="160" r="10" fill="#e8461e"/><circle cx="105" cy="160" r="10" fill="#151515"/><text x="80" y="210" text-anchor="middle" font-size="13" fill="currentColor">Welding machine</text></g>
+<g data-k="cable" style="cursor:pointer"><path d="M55 160 C 120 20, 300 10, 380 70" stroke="#e8461e" stroke-width="7" fill="none"/><path d="M105 160 C 150 260, 300 260, 470 232" stroke="#151515" stroke-width="7" fill="none" class="cbl"/></g>
+<g data-k="holder" style="cursor:pointer"><rect x="360" y="55" width="70" height="26" rx="10" fill="#e8461e" transform="rotate(35 395 68)"/><text x="330" y="48" font-size="13" fill="currentColor">Electrode holder</text></g>
+<g data-k="elec" style="cursor:pointer"><line x1="418" y1="92" x2="452" y2="160" stroke="#8a7a5a" stroke-width="9"/><line x1="418" y1="92" x2="452" y2="160" stroke="#cfcfcf" stroke-width="3"/><text x="465" y="120" font-size="13" fill="currentColor">Electrode + flux</text></g>
+<g data-k="arc" style="cursor:pointer"><circle cx="456" cy="170" r="14" fill="#fff6a0" class="flick"/><circle cx="456" cy="170" r="7" fill="#fff"/></g>
+<g data-k="work" style="cursor:pointer"><rect x="300" y="182" width="155" height="22" fill="#9aa4aa"/><rect x="459" y="182" width="155" height="22" fill="#9aa4aa"/><path d="M380 182 q40 -14 76 0" fill="#7c858b"/><text x="320" y="222" font-size="13" fill="currentColor">Workpiece (base metal)</text></g>
+<g data-k="slag" style="cursor:pointer"><path d="M378 181 q40 -16 72 0" fill="#6b4b2a"/><text x="330" y="168" font-size="12" fill="currentColor">slag</text></g>
+<g data-k="gnd" style="cursor:pointer"><rect x="560" y="200" width="40" height="18" fill="#151515"/><text x="540" y="245" font-size="13" fill="currentColor">Ground clamp</text></g>
+</svg>
+<div class="info" id="wi">دوس على جزء.</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<p><b>ترمومتر الحشو:</b> حرّك درجة انصهار الـ filler (والمعدن الأساسي صلب بيسيح حوالي 1500°C).</p>
+<input type="range" id="ft" min="150" max="1600" step="10" value="300" aria-label="Filler melting temperature">
+<div class="two"><div class="info" id="fti"></div><div><div class="bar" style="height:26px;position:relative"><i id="ftb" style="background:var(--hot)"></i></div><div class="row small" style="justify-content:space-between;direction:ltr"><span>150°C</span><span>450°C</span><span>1500°C</span></div></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<p><b>أنواع اللهب في الأوكسي أسيتيلين:</b></p>
+<div class="chips" id="fl">${["Neutral","Carburizing","Oxidizing"].map((f,i)=>`<button class="chip" aria-pressed="${i==0}" data-f="${i}">${f}</button>`).join('')}</div>
+<div class="two"><svg viewBox="0 0 400 120" id="fls"></svg><div class="info" id="fli"></div></div>`,
+init(){
+ const W={mach:"<b class='t'>Welding machine</b>: مصدر تيار AC أو DC. <b>تيار عالي</b> 100–1000 A و<b>جهد واطي</b> 40–80 V.",cable:"<b class='t'>Welding cables</b>: أسلاك التوصيل، واحد للماسك وواحد للأرضي علشان تكمل الدائرة.",holder:"<b class='t'>Electrode holder</b>: ماسك الإلكترود، معزول علشان إيد العامل.",elec:"<b class='t'>Electrode</b>: سيخ لحام <b>consumable</b> متغطي بـ <b class='t'>flux</b>. الفلكس بيثبّت القوس، يحجب الهوا، يسهّل البداية، يطرد الشوائب، ويبرّد بالتدريج.",arc:"<b class='t'>Arc</b>: القوس الكهربي، حرارته حوالي <b>3800°C</b>، بيدوّب طرف الإلكترود والشغلانة.",work:"<b class='t'>Base metal</b>: القطع اللي بنلحمها. المعدن الدايب بيعمل <b class='t'>weld bead</b>.",slag:"<b class='t'>Slag</b>: الخبث من الفلكس الدايب، بيحمي اللحام من الأكسدة وهو بيبرد. بنشيله بـ <b class='t'>chipping hammer</b> وفرشة سلك.",gnd:"<b class='t'>Ground clamp (Earth)</b>: الماسك الأرضي، بيقفل الدائرة الكهربية."};
+ $('#ws').onclick=e=>{const g=e.target.closest('[data-k]');if(g)info('wi',W[g.dataset.k])};
+ const ft=$('#ft'),u=()=>{const t=+ft.value;$('#ftb').style.width=((t-150)/1450*100)+'%';
+  info('fti',t<=450?`<div class="big">${t}°C</div><b class="t">Soldering</b>: الـ solder بيسيح عند 450°C أو أقل. المعدن الأساسي ما بيسيحش.`:t<1500?`<div class="big">${t}°C</div><b class="t">Brazing</b>: فوق 450°C وتحت انصهار المعدن الأساسي. الوصلة بالخاصية الشعرية.`:`<div class="big">${t}°C</div><b class="t">Fusion welding</b>: الـ filler تقريبًا زي المعدن الأساسي، والمعدن الأساسي <b>نفسه بيسيح</b>.`)};ft.oninput=u;u();
+ const F=[["40","اللهب المتعادل: الغاز كله بيتحرق، 100% حرارة. المثالي، لـ <b class='t'>carbon steel</b> و <b class='t'>cast iron</b>.","#7ab8ff",""],["70","<b class='t'>Reducing / Carburizing</b>: أسيتيلين زيادة، فيه ريشة وسطانية. للمعادن واطية الانصهار زي <b class='t'>Al</b>.","#7ab8ff","feather"],["22","<b class='t'>Oxidizing</b>: أكسجين زيادة، المخروط الداخلي قصير ومدبب. لـ <b class='t'>brass</b> والزنك.","#a98cff",""]];
+ const df=i=>{const f=F[i];$('#fls').innerHTML=`<rect x="10" y="50" width="70" height="20" rx="4" fill="#555"/><path d="M80 60 q150 -45 300 0 q-150 45 -300 0" fill="#ffb066" opacity=".55"/>${f[3]?'<path d="M80 60 q70 -22 140 0 q-70 22 -140 0" fill="#fff" opacity=".6"/>':''}<path d="M80 60 q${f[0]/2} -12 ${f[0]} 0 q-${f[0]/2} 12 -${f[0]} 0" fill="${f[2]}"/><text x="200" y="110" text-anchor="middle" font-size="13" fill="currentColor">inner cone ${f[3]?'+ feather':''}</text>`;info('fli',f[1])};df(0);
+ $('#fl').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#fl .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));df(+b.dataset.f)};
+}};
+
+/* forming */
+LAB.forming={html:()=>`<h3>المعمل: سلّم الحرارة والدرفلة</h3>
+<p><b>1) حرّك درجة الحرارة</b> كنسبة من درجة الانصهار <span class="t">T / Tm</span> (بالكلفن).</p>
+<input type="range" id="tm" min="0.15" max="1" step="0.01" value="0.2" aria-label="T over Tm">
+<div class="bar" style="height:30px;display:flex;border-radius:10px;font:600 13px 'IBM Plex Sans';color:#151515;line-height:30px;text-align:center"><i style="width:17.6%;background:#7ab8ff">Cold</i><i style="width:23.5%;background:#ffd400">Warm ≥0.3</i><i style="width:58.8%;background:#e8461e;color:#fff">Hot ≥0.5 Tm (recrystallization)</i></div>
+<div class="info" id="tmi"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<p><b>2) الدرفلة وثبات الحجم:</b> حرّك نسبة التخفيض في التخانة.</p>
+<input type="range" id="rr" min="5" max="60" value="30" aria-label="Thickness reduction percent">
+<svg viewBox="0 0 640 260" id="rs" role="img" aria-label="Flat rolling"></svg>
+<div class="info" id="rsi"></div>
+<!--game--><div class="tip" style="background:var(--bg)">افتكر: <b class="t">Rolling</b> = يرفّع ويطوّل، <b class="t">Forging</b> = طرق، <b class="t">Extrusion</b> = زق من فتحة، <b class="t">Drawing</b> = شد من فتحة، <b class="t">Bending</b> = ثني، <b class="t">Deep drawing</b> = كوباية من قرص، <b class="t">Shearing</b> = قص، <b class="t">Spinning</b> = لف على mandrel.</div><p><b>اتعملت إزاي؟</b> اختار العملية لكل منتج. <span class="t" id="hs"></span></p>
+<div class="big" id="hq" style="font-size:28px"></div><div class="small" id="hh"></div>
+<div class="chips" id="hc">${["Rolling","Forging","Extrusion","Wire drawing","Bending","Deep drawing","Shearing","Spinning"].map(p=>`<button class="chip" data-p="${p}">${p}</button>`).join('')}</div><div class="info" id="hf">اختار.</div>`,
+init(){
+ const tm=$('#tm'),u=()=>{const r=+tm.value,c=Math.round(r*1800-273);let t;
+  if(r<0.3)t=`<b class="t">Cold working</b>: دقة أعلى، سطح أنعم، strength وصلادة أعلى بسبب <b class="t">strain hardening</b>. بس محتاج قوة كبيرة وممكن يحتاج annealing.`;
+  else if(r<0.5)t=`<b class="t">Warm working</b>: حل وسط، قوى أقل وأشكال أعقد من غير annealing.`;
+  else if(r<0.97)t=`<b class="t">Hot working</b>: فوق الـ <b class="t">recrystallization</b>: تغيير شكل كبير بقوة قليلة، مفيش work hardening. بس دقة أقل و <b class="t">oxide scale</b>.`;
+  else t=`<b class="t">Tm</b>: المعدن سايح، ده مش تشكيل خلاص، ده <b class="t">Casting</b>.`;
+  info('tmi',`<div class="big">${r.toFixed(2)} Tm</div><span class="small">مثال: صلب Tm ≈ 1800 K، يعني حوالي ${c}°C</span><br>${t}`)};tm.oninput=u;u();
+ const rr=$('#rr');let ang=0;
+ const drawR=()=>{const red=+rr.value/100,h0=60,h1=h0*(1-red),L0=120,L1=L0*h0/h1,R=55,cy=125,gap=h1;
+  const ty=cy-R-gap/2,by=cy+R+gap/2;const tooth=a=>Array.from({length:6},(_,i)=>{const t=a+i*60;return `<line x1="0" y1="0" x2="${R*Math.cos(t*Math.PI/180)}" y2="${R*Math.sin(t*Math.PI/180)}" stroke="#ffffff55" stroke-width="3"/>`}).join('');
+  $('#rs').innerHTML=`<rect x="20" y="${cy-h0/2}" width="${280-R*0.2}" height="${h0}" fill="#e8461e"/><polygon points="${300-R*0.2},${cy-h0/2} 320,${cy-h1/2} 320,${cy+h1/2} ${300-R*0.2},${cy+h0/2}" fill="#e8461e"/><rect x="320" y="${cy-h1/2}" width="${Math.min(300,L1*1.2)}" height="${h1}" fill="#ff7a52"/>
+  <g transform="translate(320 ${ty})"><circle r="${R}" fill="#2b3a42"/><g transform="rotate(${ang})">${tooth(0)}</g></g><g transform="translate(320 ${by})"><circle r="${R}" fill="#2b3a42"/><g transform="rotate(${-ang})">${tooth(0)}</g></g>
+  <text x="120" y="${cy+h0/2+20}" font-size="13" fill="currentColor" text-anchor="middle">h₀ = ${h0}</text><text x="470" y="${cy+h1/2+20}" font-size="13" fill="currentColor" text-anchor="middle">h₁ = ${h1.toFixed(1)}</text><text x="120" y="22" font-size="13" fill="currentColor">→ direction of travel</text>`;
+  info('rsi',`التخانة قلت ${rr.value}% ← الطول بيزيد <b>${(h0/h1).toFixed(2)} مرة</b>. ليه؟ لأن <b class="t">volume stays constant</b>: h₀ × L₀ = h₁ × L₁ (العرض تقريبًا ثابت).`)};
+ rr.oninput=drawR;drawR();addLoop(dt=>{if(!$('#rs'))return;ang=(ang+dt*.06)%360;drawR()});
+ const H=[["Rain gutter","شريط طويل اتطبق لمجرى","Bending"],["Railway rail","قطاع صلب طويل وتقيل","Rolling"],["Aluminium window frame","نفس القطاع المعقد على طوله كله","Extrusion"],["Copper wire","رفيع وطويل ومدوّر، بيتشد","Wire drawing"],["Engine crankshaft","جزء قوي من billet سخن","Forging"],["Oil-filter housing","علبة مجوفة من غير لحام من قرص مسطح","Deep drawing"],["Washer blank / holes in sheet","قص الصاج بـ punch و die","Shearing"],["Cooking pot (round)","قرص بيلف على mandrel","Spinning"]];
+ let i=0,sc=0,n=0,o=H.map((_,i)=>i).sort(()=>Math.random()-.5);const q=()=>{const h=H[o[i%8]];$('#hq').textContent=h[0];$('#hh').textContent='تلميح: '+h[1];$('#hs').textContent=sc+'/'+n;$$('#hc .chip').forEach(c=>c.className='chip')};q();
+ $('#hc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const h=H[o[i%8]];n++;const bulk=["Rolling","Forging","Extrusion","Wire drawing"].includes(h[2]);if(b.dataset.p===h[2]){sc++;b.classList.add('ok')}else{b.classList.add('bad');$$('#hc .chip').find(c=>c.dataset.p===h[2]).classList.add('ok')}info('hf',`${h[0]} = <b class="t">${h[2]}</b> (${bulk?'Bulk deformation':'Sheet metalworking'})`);i++;setTimeout(()=>$('#hq')&&q(),1300)};
+}};
+
+/* turning */
+LAB.turning={html:()=>`<h3>المعمل: المخرطة شغالة</h3><p class="small">اختار العملية وشوف القلم بيتحرك إزاي، ودوس على أي جزء في المخرطة.</p>
+${latheSVG('lab')}
+<div class="chips" id="lo">${[["turn","Cylindrical turning"],["face","Facing"],["taper","Taper turning"],["part","Parting / Grooving"],["drill","Drilling"]].map(([k,t],i)=>`<button class="chip" aria-pressed="${i==0}" data-o="${k}">${t}</button>`).join('')}<button class="chip" id="lp" aria-pressed="false">إيقاف مؤقت</button></div>
+<div class="info" id="li">دوس على جزء من المخرطة: Headstock، Chuck، Workpiece، Carriage، Tailstock، Bed، Lead screw.</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h3>حاسبة زمن الخراطة</h3><p class="small">القيم الافتراضية هي مثال 1 من المحاضرة.</p>
+<div class="calc">${[["D","D (mm)",120],["d","d (mm)",116],["L","L (mm)",100],["V","V (m/min)",100],["f","f (mm/rev)",0.2],["t0","t₀ per pass (mm)",2],["A","A + O (mm)",20]].map(([k,l,v])=>`<label>${l}<input type="number" id="t-${k}" value="${v}" step="any"></label>`).join('')}</div>
+<div class="out" id="to"></div>
+<h3 style="margin-top:20px">حاسبة المسلوب</h3><p class="small">مثال 2: D = 80، d = 50، طول المسلوب 80، الطول الكلي 150.</p>
+<div class="calc">${[["D","D (mm)",80],["d","d (mm)",50],["TL","Taper length (mm)",80],["OL","Overall length (mm)",150]].map(([k,l,v])=>`<label>${l}<input type="number" id="p-${k}" value="${v}" step="any"></label>`).join('')}</div>
+<div class="out" id="po"></div>`,
+init(){
+ const st=startLathe('lab',false);
+ $('#lo').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;if(b.id==='lp'){st.run=!st.run;b.setAttribute('aria-pressed',!st.run);b.textContent=st.run?'إيقاف مؤقت':'تشغيل';return}st.op=b.dataset.o;st.p=0;$$('#lo .chip[data-o]').forEach(c=>c.setAttribute('aria-pressed',c===b))};
+ const P={head:"<b class='t'>Headstock & spindle</b>: فيه التروس والموتور والـ spindle اللي بيلف الشغلانة بسرعة N.",chuck:"<b class='t'>Chuck</b>: الظرف اللي بيمسك الشغلانة ويلفها. ممكن بدله collet أو face plate.",work:"<b class='t'>Workpiece</b>: الشغلانة، وهي اللي <b>بتلف</b> في الخراطة.",carr:"<b class='t'>Carriage</b>: فيها saddle و cross-slide و compound rest وفوقهم <b class='t'>tool post</b> اللي ماسك القلم. بتتحكم في الـ feed والـ depth of cut.",tail:"<b class='t'>Tailstock</b>: بيسند الشغلانات الطويلة بين ذنبتين، وبيمسك البنطة في الـ drilling والـ reaming.",bed:"<b class='t'>Bed</b>: السرير، ومجاري V دقيقة بتضبط الاستقامة.",lead:"<b class='t'>Lead screw</b>: عمود مقلوظ طويل بيحرك العربة بتزامن مع اللف علشان <b>القلوظة</b> (threading)."};
+ $('#lt-lab').addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)info('li',P[g.dataset.p])});
+ const tc=()=>{const g=k=>+$('#t-'+k).value;const D=g('D'),d=g('d'),L=g('L'),V=g('V'),f=g('f'),t0=g('t0'),A=g('A');const Dm=(D+d)/2,N=1000*V/(Math.PI*Dm),t=(D-d)/2,np=Math.ceil(t/t0-1e-9),Lc=L+A,Tm=Lc*np/(N*f);
+  $('#to').innerHTML=`Dm = (D + d)/2 = <b>${Dm.toFixed(1)} mm</b><br>N = 1000·V/(π·Dm) = <b>${N.toFixed(1)} rpm</b><br>t = (D − d)/2 = <b>${t.toFixed(2)} mm</b> → np = <b>${np}</b><br>Lc = L + A + O = <b>${Lc} mm</b><br>Tm = Lc·np/(N·f) = <span class="big" style="font-size:26px">${isFinite(Tm)?Tm.toFixed(2):'—'} min</span>`};
+ $$('[id^=t-]').forEach(i=>i.oninput=tc);tc();
+ const pc=()=>{const g=k=>+$('#p-'+k).value;const D=g('D'),d=g('d'),TL=g('TL'),OL=g('OL');const a=Math.atan((D-d)/(2*TL))*180/Math.PI,off=OL/TL*(D-d)/2;
+  $('#po').innerHTML=`tan α = (D − d)/(2L) = ${((D-d)/(2*TL)).toFixed(4)} → α = <b>${a.toFixed(2)}°</b> (compound rest angle)<br>Offset = (OL/TL)·(D − d)/2 = <b>${off.toFixed(2)} mm</b>${a>8?' <br>تنبيه: α &gt; 8°: tailstock set-over not suitable, use compound rest':''}`};
+ $$('[id^=p-]').forEach(i=>i.oninput=pc);pc();
+}};
+
+/* milling */
+LAB.milling={html:()=>`<h3>المعمل: Up ولا Down milling؟</h3><p class="small">الشغلانة ماشية لـ<b>الشمال</b> (feed). غيّر اتجاه لف السكينة وشوف الرايشة.</p>
+<div class="chips" id="md"><button class="chip" aria-pressed="true" data-m="up">Up (conventional)</button><button class="chip" aria-pressed="false" data-m="down">Down (climb)</button></div>
+<svg viewBox="0 0 640 260" id="ms" role="img" aria-label="Up and down milling"></svg>
+<div class="info" id="mi2"></div>
+<!--game--><div class="tip" style="background:var(--bg)">القاعدة: <b class="t">Horizontal</b> = Slab, Form, Straddle, Gang. <b class="t">Vertical</b> = Face (surfacing), Drilling, T-slots, Pockets.</div><p><b>أفقي ولا رأسي؟</b> <span class="t" id="hvs"></span></p><div class="big" id="hvq" style="font-size:28px"></div>
+<div class="chips" id="hvc"><button class="chip" data-a="H">Horizontal</button><button class="chip" data-a="V">Vertical</button></div><div class="info" id="hvf">اختار.</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h3>حاسبة التفريز</h3><p class="small">القيم الافتراضية = مثال 2 (face milling). جرّب plain بمثال 3: D=80, z=10, fz=0.05, v=25, Ld=200, B=60, a=3, Ls=5, Lo=5, i=6.</p>
+<div class="calc"><label>Type<select id="m-ty"><option value="face">Face (D &gt; B)</option><option value="plain">Plain / slab</option></select></label>${[["D","D cutter (mm)",100],["z","z teeth",8],["fz","fz (mm/tooth)",0.1],["v","v (m/min)",70],["Ld","Ld work length",250],["B","B width (mm)",80],["a","a depth (mm)",3],["Ls","Ls safety",3],["Lo","Lo overtravel",5],["i","i passes",1]].map(([k,l,v])=>`<label>${l}<input type="number" id="m-${k}" value="${v}" step="any"></label>`).join('')}</div>
+<div class="out" id="mo"></div>`,
+init(){
+ let mode='up',ang=0,off=0;
+ const draw=()=>{const cx=320,cy=95,R=75;const teeth=Array.from({length:10},(_,i)=>{const a=(ang+i*36)*Math.PI/180,b=a+0.18,x1=cx+R*Math.cos(a),y1=cy+R*Math.sin(a),x2=cx+(R+14)*Math.cos(b),y2=cy+(R+14)*Math.sin(b),x3=cx+R*Math.cos(a+0.36),y3=cy+R*Math.sin(a+0.36);return `<polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="#ffd400"/>`}).join('');
+  const up=mode==='up';const chip=up?`<path d="M${cx+4} 185 q -30 -10 -45 -40 l 8 -2 q 10 25 37 38z" fill="#c9a227"/>`:`<path d="M${cx-60} 175 q 20 0 60 10 l 0 4 q -40 -14 -64 -4z" fill="#c9a227"/>`;
+  const st=Array.from({length:22},(_,i)=>{const x=((i*40-off)%880+880)%880-120;return `<line x1="${x}" y1="${x<cx?185:175}" x2="${x+20}" y2="250" stroke="#ffffff40" stroke-width="3"/>`}).join('');
+  $('#ms').innerHTML=`<path d="M0 185 H${cx} V175 H640 V250 H0z" fill="#9aa4aa"/>${st}<g>${teeth}<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2b3a42"/><circle cx="${cx}" cy="${cy}" r="16" fill="#9aa4aa"/></g>
+  <path d="M${cx+110} 40 a 50 50 0 0 ${up?0:1} ${up?-40:40} -20" stroke="#e8461e" stroke-width="4" fill="none"/><text x="${cx+120}" y="30" font-size="13" fill="currentColor">${up?'counter-clockwise':'clockwise'}</text>
+  <line x1="600" y1="232" x2="520" y2="232" stroke="#e8461e" stroke-width="4"/><polygon points="510,232 524,224 524,240" fill="#e8461e"/><text x="560" y="222" font-size="13" fill="currentColor" text-anchor="middle">feed</text>${chip}
+  <text x="40" y="30" font-size="15" font-weight="700" fill="currentColor">${up?'UP milling: chip thin → thick':'DOWN milling: chip thick → thin'}</text>`};
+ const txt={up:`<b class="t">Up / Conventional</b>: لف السكينة <b>عكس</b> التغذية. الرايشة تبدأ <b>رفيعة</b> وتتخن، طولها أطول، عمر السكينة أقصر، ومحتاج قوة ربط أكبر.`,down:`<b class="t">Down / Climb</b>: لف السكينة <b>مع</b> التغذية. الرايشة تبدأ <b>تخينة</b> وترفع، أقصر، عمر السكينة أطول، وقوة ربط أقل. الأكثر استخدامًا بس محتاج مكنة جاسئة.`};
+ $('#md').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mode=b.dataset.m;$$('#md .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));info('mi2',txt[mode])};info('mi2',txt.up);
+ addLoop(dt=>{if(!$('#ms'))return;ang=(ang+(mode==='up'?-1:1)*dt*.08+360)%360;off=(off+dt*.03)%880;draw()});draw();
+ const HV=[["Slab milling","H"],["Surfacing (face milling)","V"],["Form cutting (gear teeth)","H"],["Drilling","V"],["Straddle milling","H"],["T-slots","V"],["Gang milling","H"],["Pockets","V"]];
+ let i=0,sc=0,n=0;const q=()=>{$('#hvq').textContent=HV[i%8][0];$('#hvs').textContent=sc+'/'+n;$$('#hvc .chip').forEach(c=>c.className='chip')};q();
+ $('#hvc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const a=HV[i%8];n++;if(b.dataset.a===a[1]){sc++;b.classList.add('ok')}else b.classList.add('bad');info('hvf',`${a[0]} → <b class="t">${a[1]==='H'?'Horizontal':'Vertical'}</b>`);i++;setTimeout(()=>$('#hvq')&&q(),1000)};
+ const mc=()=>{const g=k=>+$('#m-'+k).value;const D=g('D'),z=g('z'),fz=g('fz'),v=g('v'),Ld=g('Ld'),B=g('B'),a=g('a'),Ls=g('Ls'),Lo=g('Lo'),i=g('i');const face=$('#m-ty').value==='face';
+  const N=1000*v/(Math.PI*D),fm=fz*z*N,La=face?0.5*(D-Math.sqrt(Math.max(0,D*D-B*B))):Math.sqrt(a*(D-a)),L=La+Ls+Ld+Lo,T=L/fm*i,MRR=B*a*fm;
+  $('#mo').innerHTML=`N = 1000·v/(π·D) = <b>${N.toFixed(1)} rpm</b><br>fm = fz·z·N = <b>${fm.toFixed(1)} mm/min</b><br>La = ${face?'0.5[D − √(D² − B²)]':'√(a(D − a))'} = <b>${La.toFixed(1)} mm</b><br>L = La + Ls + Ld + Lo = <b>${L.toFixed(1)} mm</b><br>T = (L/fm)·i = <span class="big" style="font-size:26px">${T.toFixed(2)} min</span><br>MRR = B·a·fm = <b>${Math.round(MRR).toLocaleString('en')} mm³/min</b>`};
+ $$('[id^=m-]').forEach(x=>x.oninput=mc);mc();
+}};
+
+/* drilling */
+LAB.drilling={html:()=>`<h3>المعمل: اعرف البنطة</h3><p class="small">دوس على أي جزء.</p>
+<svg viewBox="0 0 640 170" id="dr" role="img" aria-label="Twist drill parts">
+<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e7ea"/><stop offset="1" stop-color="#7d878d"/></linearGradient><clipPath id="dbody"><rect x="250" y="60" width="300" height="50"/></clipPath></defs>
+<g data-k="tang" style="cursor:pointer"><rect x="20" y="72" width="30" height="26" fill="#7d878d"/><text x="22" y="130" font-size="13" fill="currentColor">Tang</text></g>
+<g data-k="shank" style="cursor:pointer"><polygon points="50,64 210,60 210,110 50,106" fill="url(#dg)"/><text x="110" y="50" font-size="13" fill="currentColor">Shank</text></g>
+<g data-k="neck" style="cursor:pointer"><rect x="210" y="70" width="40" height="30" fill="#6b757b"/><text x="212" y="130" font-size="13" fill="currentColor">Neck</text></g>
+<g data-k="body" style="cursor:pointer"><rect x="250" y="60" width="300" height="50" fill="url(#dg)"/><text x="360" y="150" font-size="13" fill="currentColor">Body</text></g>
+<g data-k="flute" style="cursor:pointer" clip-path="url(#dbody)">${Array.from({length:8},(_,i)=>`<path d="M${240+i*42} 112 L${282+i*42} 58" stroke="#2b3a42" stroke-width="14"/>`).join('')}</g>
+<g data-k="land" style="cursor:pointer" clip-path="url(#dbody)">${Array.from({length:8},(_,i)=>`<path d="M${262+i*42} 112 L${304+i*42} 58" stroke="#ffd400" stroke-width="3"/>`).join('')}</g>
+<g data-k="point" style="cursor:pointer"><polygon points="550,60 585,85 550,110" fill="url(#dg)"/><line x1="550" y1="60" x2="585" y2="85" stroke="#e8461e" stroke-width="4"/><line x1="550" y1="110" x2="585" y2="85" stroke="#e8461e" stroke-width="4"/><text x="560" y="45" font-size="13" fill="currentColor">Point 118°</text><text x="580" y="130" font-size="12" fill="var(--hot2)">lips</text></g>
+<text x="400" y="45" font-size="12" fill="currentColor">flute (dark) · land (yellow)</text>
+</svg>
+<div class="info" id="dri">دوس على جزء.</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<p><b>العمليات العشرة:</b> اختار عملية وشوف شكل الخرم في قطاع.</p>
+<div class="chips" id="dop"></div>
+<div class="two"><svg viewBox="0 0 400 200" id="dos"></svg><div class="info" id="doi"></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h3>حاسبة زمن الثقب</h3><p class="small">القيم الافتراضية = مثال 2 من المحاضرة.</p>
+<div class="calc"><label>Approach<select id="d-mode"><option value="04">0.4 D</option><option value="tan">(D/2)/tan(θ/2)</option></select></label>${[["D","D (mm)",44.7],["V","V (m/min)",70.6],["f","f (mm/rev)",0.56],["h","Hole depth (mm)",60],["o","Over travel (mm)",2],["th","Point angle θ",120]].map(([k,l,v])=>`<label>${l}<input type="number" id="d-${k}" value="${v}" step="any"></label>`).join('')}</div>
+<div class="out" id="dout"></div>`,
+init(){
+ const K={tang:"<b class='t'>Tang</b>: الطرف المسطح في آخر الـ taper shank، بيساعد في إدارة البنطة.",shank:"<b class='t'>Shank</b>: الجزء اللي بيتمسك في الـ chuck أو الـ spindle. <b class='t'>straight</b> أو <b class='t'>taper</b>.",neck:"<b class='t'>Neck</b>: مجرى ضيق بين الـ body والـ shank.",body:"<b class='t'>Body</b>: الجزء الشغال من البنطة، فيه الـ flutes والـ lands.",flute:"<b class='t'>Flutes</b>: المجاري الحلزونية: الرايش بيطلع منها وسائل التبريد بيدخل. زاوية الـ helix عادة 20–35°.",land:"<b class='t'>Land (margin)</b>: الشريط البارز بين الـ flutes، بيوجّه البنطة جوه الخرم.",point:"<b class='t'>Point</b>: مخروط <b>118°</b> (حوالي 120°) بيوسّط البنطة ويبدأ القطع. فيه حدّين قاطعين <b class='t'>lips</b>، وفي النص <b class='t'>chisel edge</b> مش بيقطع."};
+ $('#dr').onclick=e=>{const g=e.target.closest('[data-k]');if(g)info('dri',K[g.dataset.k])};
+ const pl=(h)=>`<rect x="50" y="60" width="300" height="100" fill="#9aa4aa"/>${h}<text x="200" y="190" text-anchor="middle" font-size="12" fill="currentColor">section through the workpiece</text>`;
+ const E='var(--card)';
+ const O=[["Drilling","حفر خرم جديد (نافذ أو أعمى) ببنطة 118°. قاعه في الخرم الأعمى مخروطي.","Twist drill",pl(`<path d="M180 60 V140 L200 152 L220 140 V60z" fill="${E}"/>`)],
+ ["Center drilling","خرم بداية صغير بمخروط 60° علشان البنطة ما تزوغش، أو لذنبة المخرطة.","Center drill",pl(`<path d="M185 60 L195 78 V100 L200 106 L205 100 V78 L215 60z" fill="${E}"/>`)],
+ ["Reaming","بيشيل كمية صغيرة جدًا: مقاس دقيق، استدارة، وسطح ناعم.","Reamer",pl(`<rect x="178" y="60" width="44" height="100" fill="${E}"/><line x1="178" y1="60" x2="178" y2="160" stroke="#ffd400" stroke-width="3"/><line x1="222" y1="60" x2="222" y2="160" stroke="#ffd400" stroke-width="3"/>`)],
+ ["Boring","توسيع الخرم بقلم واحد على boring bar وتصليح استقامته ومكانه.","Boring bar",pl(`<rect x="165" y="60" width="70" height="100" fill="${E}"/>`)],
+ ["Counterboring","توسيع أول الخرم لتجويف <b>قاعه مسطح</b> لراس مسمار socket-head.","Counterbore with pilot",pl(`<path d="M168 60 V90 H185 V160 H215 V90 H232 V60z" fill="${E}"/>`)],
+ ["Countersinking","بُق <b>مخروطي</b> (82–90°) علشان مسمار راسه مسطحة يركب مستوي.","Countersink",pl(`<path d="M165 60 L185 82 V160 H215 V82 L235 60z" fill="${E}"/>`)],
+ ["Spot facing","قاعدة مسطحة صغيرة على سطح خشن (مسبوك أو مطروق) لراس المسمار أو الوردة.","Spot-facing cutter",`<path d="M50 70 q20 -12 40 -2 t40 -4 t40 4 t40 -6 t40 6 t40 -4 t40 2 t20 -2 V160 H50z" fill="#9aa4aa"/><path d="M160 60 V72 H185 V160 H215 V72 H240 V60z" fill="${E}"/><text x="200" y="190" text-anchor="middle" font-size="12" fill="currentColor">rough cast surface</text>`],
+ ["Tapping","قلوظة <b>داخلية</b> في خرم متثقب أصغر شوية من المسمار.","Tap",pl(`<rect x="185" y="60" width="30" height="100" fill="${E}"/>${Array.from({length:12},(_,i)=>`<path d="M185 ${64+i*8} l-6 4 l6 4 M215 ${64+i*8} l6 4 l-6 4" stroke="#555" fill="none" stroke-width="2"/>`).join('')}`)],
+ ["Trepanning","قاطع مجوف بيقطع <b>حلقة</b> ويطلّع قرص كامل بدل ما يحوّله كله رايش. بيوفر طاقة وخامة.","Trepanning cutter",`<rect x="50" y="60" width="80" height="100" fill="#9aa4aa"/><rect x="270" y="60" width="80" height="100" fill="#9aa4aa"/><rect x="142" y="80" width="116" height="100" fill="#b7c0c5" stroke="#555"/><text x="200" y="135" text-anchor="middle" font-size="12" fill="#151515">free disc</text>`],
+ ["Grinding","عجلة جلخ صغيرة على الـ spindle بتشيل كميات صغيرة جدًا للتشطيب.","Mounted grinding wheel",pl(`<rect x="50" y="60" width="300" height="6" fill="#ffd400"/>`)]];
+ $('#dop').innerHTML=O.map((o,i)=>`<button class="chip" aria-pressed="${i==0}" data-i="${i}">${o[0]}</button>`).join('');
+ const sh=i=>{$('#dos').innerHTML=O[i][3];info('doi',`<b class="t">${O[i][0]}</b><br>${O[i][1]}<br><span class="small">Tool: </span><span class="en">${O[i][2]}</span>`)};sh(0);
+ $('#dop').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#dop .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));sh(+b.dataset.i)};
+ const dc=()=>{const g=k=>+$('#d-'+k).value;const D=g('D'),V=g('V'),f=g('f'),h=g('h'),o=g('o'),th=g('th');const tan=$('#d-mode').value==='tan';
+  const N=1000*V/(Math.PI*D),A=tan?(D/2)/Math.tan(th/2*Math.PI/180):0.4*D,L=h+A+o,T=L/(f*N),MRR=Math.PI*D*D/4*f*N;
+  $('#dout').innerHTML=`N = 1000·V/(π·D) = <b>${N.toFixed(1)} rpm</b><br>Approach = ${tan?'(D/2)/tan(θ/2)':'0.4·D'} = <b>${A.toFixed(2)} mm</b><br>L = depth + approach + over travel = <b>${L.toFixed(2)} mm</b><br>T = L/(f·N) = <span class="big" style="font-size:26px">${T.toFixed(3)} min</span> (${(T*60).toFixed(0)} s)<br>MRR = (πD²/4)·f·N = <b>${Math.round(MRR).toLocaleString('en')} mm³/min</b>`};
+ $$('[id^=d-]').forEach(x=>x.oninput=dc);dc();
+}};
+
+/* shaper */
+LAB.shaper={html:()=>`<h3>المعمل: Quick Return Mechanism</h3><p class="small">الكرنك بيلف بسرعة <b>ثابتة</b>. لاحظ إن الـ ram بيروح ببطء (قطع) ويرجع بسرعة. غيّر نص قطر الكرنك.</p>
+<svg viewBox="0 0 640 340" id="qr" role="img" aria-label="Crank and slotted lever quick return mechanism"></svg>
+<label class="small" for="qrr">Crank radius r</label><input type="range" id="qrr" min="20" max="65" value="47">
+<div class="info" id="qri"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<p><b>Shaper ولا Planer؟</b> مين اللي بيتحرك؟</p>
+<div class="chips" id="sp"><button class="chip" aria-pressed="true" data-m="s">Shaper</button><button class="chip" aria-pressed="false" data-m="p">Planer</button></div>
+<svg viewBox="0 0 640 160" id="sps"></svg><div class="info" id="spi"></div>`,
+init(){
+ let th=200,px=null;const O={x:320,y:320},d=100;
+ const draw=()=>{const r=+$('#qrr').value,C={x:O.x,y:O.y-d};const a=th*Math.PI/180;const P={x:C.x+r*Math.sin(a),y:C.y-r*Math.cos(a)};
+  const psi=Math.atan2(P.x-O.x,O.y-P.y),H=O.y-60,rx=O.x+H*Math.tan(psi);const cut=px===null||rx>=px;px=rx;
+  const lx=O.x+(H+10)*Math.sin(psi)/Math.cos(psi)*((H+10)/H)*0+O.x*0;
+  const top={x:O.x+(H)*Math.tan(psi),y:60};
+  const col=cut?'#e8461e':'#3a8fd6';
+  $('#qr').innerHTML=`<rect x="0" y="40" width="640" height="10" fill="#2b3a42" opacity=".4"/>
+  <g transform="translate(${rx-160} 0)"><rect x="0" y="44" width="320" height="32" rx="6" fill="${col}"/><text x="160" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">RAM</text><rect x="300" y="76" width="16" height="30" fill="#2b3a42"/><polygon points="300,106 316,106 316,118" fill="#ffd400"/></g>
+  <rect x="390" y="118" width="170" height="30" fill="#9aa4aa"/><text x="475" y="170" text-anchor="middle" font-size="12" fill="currentColor">workpiece (fixed)</text>
+  <line x1="${O.x}" y1="${O.y}" x2="${top.x}" y2="${top.y+16}" stroke="#2b3a42" stroke-width="14" stroke-linecap="round"/><line x1="${O.x}" y1="${O.y}" x2="${top.x}" y2="${top.y+16}" stroke="var(--card)" stroke-width="4"/>
+  <circle cx="${C.x}" cy="${C.y}" r="${r+12}" fill="none" stroke="#9aa4aa" stroke-width="10" opacity=".5"/>
+  <line x1="${C.x}" y1="${C.y}" x2="${P.x}" y2="${P.y}" stroke="#ffd400" stroke-width="8"/><circle cx="${C.x}" cy="${C.y}" r="7" fill="#2b3a42"/><circle cx="${P.x}" cy="${P.y}" r="8" fill="#e8461e" stroke="#fff" stroke-width="2"/>
+  <circle cx="${O.x}" cy="${O.y}" r="8" fill="#2b3a42"/>
+  <text x="${C.x+r+24}" y="${C.y}" font-size="13" fill="currentColor">crank (constant speed)</text><text x="${O.x+14}" y="${O.y-4}" font-size="13" fill="currentColor">pivot</text><text x="${top.x-130}" y="${O.y-150}" font-size="13" fill="currentColor">slotted lever</text>
+  <text x="20" y="25" font-size="16" font-weight="700" fill="${col}">${cut?'CUTTING stroke (slow, forward →)':'RETURN stroke (fast, idle ←)'}</text>`;
+  const b=Math.acos(Math.min(.999,r/d))*180/Math.PI,ratio=(360-2*b)/(2*b);
+  info('qri',`زاوية الكرنك في القطع = <b class="en">${(360-2*b).toFixed(0)}°</b> وفي الرجوع = <b class="en">${(2*b).toFixed(0)}°</b> ← نسبة <span class="t">Cutting : Return</span> = <span class="big" style="font-size:26px">${ratio.toFixed(2)} : 1</span><br><span class="small">في المحاضرة النسبة حوالي 1.9 : 1. كل ما الكرنك يكبر الرجوع يبقى أسرع.</span>`)};
+ $('#qrr').oninput=()=>{px=null;draw()};draw();
+ addLoop(dt=>{if(!$('#qr'))return;th=(th+dt*.09)%360;draw()});
+ let m='s',t0=0;const sp=()=>{const s=m==='s',x=Math.sin(t0)*90;$('#sps').innerHTML=`<rect x="0" y="140" width="640" height="20" fill="#2b3a42"/>
+  <g transform="translate(${s?0:x} 0)"><rect x="170" y="100" width="300" height="40" fill="${s?'#9aa4aa':'#e8461e'}"/><text x="320" y="125" text-anchor="middle" font-size="13" fill="#151515">${s?'table + job (fixed)':'TABLE + JOB move'}</text></g>
+  <g transform="translate(${s?x:0} 0)"><rect x="300" y="20" width="40" height="70" fill="${s?'#e8461e':'#2b3a42'}"/><polygon points="310,90 330,90 320,100" fill="#ffd400"/><text x="350" y="50" font-size="13" fill="currentColor">${s?'TOOL moves':'tool (fixed)'}</text></g>`;
+  info('spi',s?`<b class="t">Shaper</b>: القلم هو اللي رايح جاي (cutting speed)، والشغلانة بتتغذى جنب. Light duty، رخيصة، قوة القطع على القلم.`:`<b class="t">Planer</b>: الترابيزة بالشغلانة رايحة جاية (1–15 m)، والقلم ثابت وبيتغذى. Heavy duty، غالية، قوة القطع على الترابيزة.`)};
+ $('#sp').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;m=b.dataset.m;$$('#sp .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));sp()};
+ addLoop(dt=>{if(!$('#sps'))return;t0+=dt*.002;sp()});sp();
+}};
+
+/* ---------- router ---------- */
+function route(){
+ stopAll();app.removeEventListener('click',goSec);
+ const h=(location.hash||'#home').slice(1);
+ $$('#nav a').forEach(a=>{if(a.dataset.h===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const l=L.find(x=>x.id===h);
+ if(l)lecture(l);else if(h==='cards')cards();else if(h==='challenge')challenge();else home();
+ if(window.NOVID){$('#video')?.remove();$('#vid')?.closest('section')?.remove();$('[data-go=video]')?.remove()}
+ total();window.scrollTo(0,0);
+ {const n=$('#nav'),c=$('#nav a[aria-current]');if(c){const r=c.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)}}
+}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
